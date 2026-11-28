@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Capstone Project: Penguins of Palmer Station</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<style type="text/css">:root{--sans-font:-apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Nimbus Sans L", Roboto, "Noto Sans", "Segoe UI", Arial, Helvetica, "Helvetica Neue", sans-serif;--serif-font:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;--mono-font:Consolas, Menlo, Monaco, "Andale Mono", "Ubuntu Mono", monospace;--standard-border-radius:5px;--border-width:1px;--bg:#fff;--accent-bg:#f5f7ff;--text:#212121;--text-light:#585858;--border:#898ea4;--accent:#0d47a1;--accent-hover:#1266e2;--accent-text:var(--bg);--code:#d81b60;--preformatted:#444;--marked:#fd3;--disabled:#efefef}@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#212121;--accent-bg:#2b2b2b;--text:#dcdcdc;--text-light:#ababab;--accent:#ffb300;--accent-hover:#ffe099;--accent-text:var(--bg);--code:#f06292;--preformatted:#ccc;--disabled:#111}img,video{opacity:.8}}*,:before,:after{box-sizing:border-box}textarea,select,input,progress{-webkit-appearance:none;-moz-appearance:none;appearance:none}html{font-family:var(--sans-font);scroll-behavior:smooth}body{color:var(--text);background-color:var(--bg);grid-template-columns:1fr min(45rem,90%) 1fr;margin:0;font-size:1.15rem;line-height:1.5;display:grid}body>*{grid-column:2}body>header{background-color:var(--accent-bg);border-bottom:var(--border-width) solid var(--border);text-align:center;grid-column:1/-1;padding:0 .5rem 2rem}body>header>:only-child{margin-block-start:2rem}body>header h1{max-width:1200px;margin:1rem auto}body>header p{max-width:40rem;margin:1rem auto}main{padding-top:1.5rem}body>footer{color:var(--text-light);text-align:center;border-top:var(--border-width) solid var(--border);margin-top:4rem;padding:2rem 1rem 1.5rem;font-size:.9rem}h1{font-size:3rem}h2{margin-top:3rem;font-size:2.6rem}h3{margin-top:3rem;font-size:2rem}h4{font-size:1.44rem}h5{font-size:1.15rem}h6{font-size:.96rem}p{margin:1.5rem 0}p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}h1,h2,h3{line-height:1.1}@media only screen and (width<=720px){h1{font-size:2.5rem}h2{font-size:2.1rem}h3{font-size:1.75rem}h4{font-size:1.25rem}}a,a:visited{color:var(--accent)}a:hover{text-decoration:none}button,.button,a.button,input[type=submit],input[type=reset],input[type=button]{border:var(--border-width) solid var(--accent);background-color:var(--accent);color:var(--accent-text);padding:.5em;line-height:normal;text-decoration:none}.button[aria-disabled=true],input:disabled,textarea:disabled,select:disabled,button[disabled]{cursor:not-allowed;background-color:var(--disabled);border-color:var(--disabled);color:var(--text-light)}input[type=range]{padding:0}abbr[title]{cursor:help;text-decoration-line:underline;text-decoration-style:dotted}button:enabled:hover,.button:not([aria-disabled=true]):hover,input[type=submit]:enabled:hover,input[type=reset]:enabled:hover,input[type=button]:enabled:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);cursor:pointer}.button:focus-visible,button:focus-visible:where(:enabled),input:enabled:focus-visible:where([type=submit],[type=reset],[type=button]){outline:2px solid var(--accent);outline-offset:1px}header nav{padding:1rem 0 0;font-size:1rem;line-height:2}header nav ul,header nav ol{flex-flow:wrap;place-content:space-around center;align-items:center;margin:0;padding:0;list-style-type:none;display:flex}header nav ul li,header nav ol li{display:inline-block}header nav a,header nav a:visited{border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);color:var(--text);margin:0 .5rem 1rem;padding:.1rem 1rem;text-decoration:none;display:inline-block}header nav a:hover,header nav a.current,header nav a[aria-current=page],header nav a[aria-current=true]{background:var(--bg);border-color:var(--accent);color:var(--accent);cursor:pointer}@media only screen and (width<=720px){header nav a{border:none;padding:0;line-height:1;text-decoration:underline}header nav a.current{background:0 0}}aside,details,pre,progress{background-color:var(--accent-bg);border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);margin-bottom:1rem}aside{float:right;width:30%;margin-inline-start:15px;padding:0 15px;font-size:1rem}[dir=rtl] aside{float:left}@media only screen and (width<=720px){aside{float:none;width:100%;margin-inline-start:0}}article,fieldset,dialog{border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);margin-bottom:1rem;padding:1rem}article h2:first-child,section h2:first-child,article h3:first-child,section h3:first-child{margin-top:1rem}section{border-top:var(--border-width) solid var(--border);border-bottom:var(--border-width) solid var(--border);margin:3rem 0;padding:2rem 1rem}section+section,section:first-child{border-top:0;padding-top:0}section+section{margin-top:0}section:last-child{border-bottom:0;padding-bottom:0}details{padding:.7rem 1rem}summary{cursor:pointer;word-break:break-word;margin:-.7rem -1rem;padding:.7rem 1rem;font-weight:700}details[open]>summary+*{margin-top:0}details[open]>summary{margin-bottom:.5rem}details[open]>:last-child{margin-bottom:0}details h2:first-of-type{margin-top:0}table{border-collapse:collapse;margin:1.5rem 0}figure>table{width:max-content;margin:0}td,th{border:var(--border-width) solid var(--border);text-align:start;padding:.5rem}th{background-color:var(--accent-bg);font-weight:700}tr:nth-child(2n){background-color:var(--accent-bg)}table caption{margin-bottom:.5rem;font-weight:700}textarea,select,input,button,.button{font-size:inherit;border-radius:var(--standard-border-radius);box-shadow:none;max-width:100%;margin-bottom:.5rem;padding:.5em;font-family:inherit;display:inline-block}textarea,select,input{color:var(--text);background-color:var(--bg);border:var(--border-width) solid var(--border)}label{display:block}textarea:not([cols]){width:100%}select:not([multiple]){background-image:linear-gradient(45deg, transparent 49%, var(--text) 51%), linear-gradient(135deg, var(--text) 51%, transparent 49%);background-position:calc(100% - 15px),calc(100% - 10px);background-repeat:no-repeat;background-size:5px 5px,5px 5px;padding-inline-end:25px}[dir=rtl] select:not([multiple]){background-position:10px,15px}input[type=checkbox],input[type=radio]{vertical-align:middle;width:min-content;position:relative}input[type=checkbox]+label,input[type=radio]+label{display:inline-block}input[type=radio]{border-radius:100%}input[type=checkbox]:checked,input[type=radio]:checked{background-color:var(--accent)}input[type=checkbox]:checked:after{content:" ";border-right:solid var(--bg) .08em;border-bottom:solid var(--bg) .08em;background-color:#0000;border-radius:0;width:.2em;height:.4em;font-size:1.8em;position:absolute;top:.04em;left:.18em;transform:rotate(45deg)}input[type=radio]:checked:after{content:" ";background-color:var(--bg);border-radius:100%;width:.3em;height:.3em;font-size:1.8em;position:absolute;top:.125em;left:.125em}@media only screen and (width<=720px){textarea,select,input{width:100%}}input[type=color]{height:2.5rem;padding:.2rem}input[type=file]{border:0}hr{height:var(--border-width);background:var(--border);border:none;margin:1rem auto}mark{border-radius:var(--standard-border-radius);background-color:var(--marked);color:#000;padding:2px 5px}mark a{color:var(--accent)}img,video{border-radius:var(--standard-border-radius);max-width:100%;height:auto}figure{margin:0;display:block;overflow-x:auto}figure>img,figure>picture>img{margin-inline:auto;display:block}figcaption{text-align:center;color:var(--text-light);margin-block:1rem;font-size:.9rem;position:sticky;left:0}blockquote{border-inline-start:.35rem solid var(--accent);color:var(--text-light);margin-block:2rem;margin-inline:2rem 0;padding:.4rem .8rem;font-style:italic}cite{color:var(--text-light);font-size:.9rem;font-style:normal}dt{color:var(--text-light)}code,pre,pre span,kbd,samp{font-family:var(--mono-font);color:var(--code)}kbd{color:var(--preformatted);border:var(--border-width) solid var(--preformatted);border-bottom:3px solid var(--preformatted);border-radius:var(--standard-border-radius);padding:.1rem .4rem}pre{max-width:100%;color:var(--preformatted);padding:1rem 1.4rem;overflow:auto}pre code{color:var(--preformatted);background:0 0;margin:0;padding:0}progress{width:100%}progress:indeterminate{background-color:var(--accent-bg)}progress::-webkit-progress-bar{border-radius:var(--standard-border-radius);background-color:var(--accent-bg)}progress::-webkit-progress-value{border-radius:var(--standard-border-radius);background-color:var(--accent)}progress::-moz-progress-bar{border-radius:var(--standard-border-radius);background-color:var(--accent);transition-property:width;transition-duration:.3s}progress:indeterminate::-moz-progress-bar{background-color:var(--accent-bg)}dialog{background-color:var(--bg);max-width:40rem;margin:auto}dialog::backdrop{background-color:var(--bg);opacity:.8}dialog h2:first-of-type{margin-top:0}@media only screen and (width<=720px){dialog{max-width:calc(100vw - 2rem)}}sup,sub{vertical-align:baseline;position:relative}sup{top:-.4em}sub{top:.3em}.notice{background:var(--accent-bg);border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);margin:2rem 0;padding:1.5rem}div.notice p:first-of-type{margin-top:0}div.notice p:last-of-type{margin-bottom:0}@media print{@page{margin:1cm}body{display:block}body>header{background-color:unset}body>header nav,body>footer{display:none}article{border:none;padding:0}a[href^=http]:after{content:" <" attr(href) ">"}abbr[title]:after{content:" (" attr(title) ")"}a{text-decoration:none}p{widows:3;orphans:3}hr{border-top:var(--border-width) solid var(--border)}mark{border:var(--border-width) solid var(--border)}figure{break-inside:avoid}pre code{white-space:pre-wrap}}</style>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+.aru-banner {
+background: var(--accent-bg);
+border-left: 6px solid #ffd100;
+padding: 0.8rem 1rem;
+margin: 1.5rem 0;
+border-radius: 4px;
+}
+.aru-banner p { margin: 0.4rem 0 0; }
+
+.title { margin-top: 1rem; }
+#TOC {
+background: var(--accent-bg);
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 0.5rem 1.2rem;
+}
+#TOC ul { margin: 0.2rem 0; }
+
+div.sourceCode, pre, pre code {
+background: #f6f8fa !important;
+color: #1f2328;
+}
+pre { border: 1px solid #d0d7de; border-radius: 6px; padding: 0.8rem 1rem; }
+pre code { padding: 0; border: 0; }
+.exercise-label { font-weight: bold; margin-top: 1.5rem; }
+.exercise-label::before { content: "\270E "; }
+details.hint, details.solution {
+margin: 0.4rem 0 1rem;
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 0.3rem 0.8rem;
+}
+details.solution { border-left: 5px solid #3c9a3c; }
+details.hint { border-left: 5px solid #ffd100; }
+details > summary { cursor: pointer; font-weight: bold; }
+.static-quiz {
+border: 1px solid var(--border);
+border-left: 6px solid var(--accent);
+border-radius: 6px;
+padding: 0.6rem 1.2rem;
+margin: 1.5rem 0;
+}
+.static-quiz-caption { font-weight: bold; font-size: 1.15rem; margin-bottom: 0.2rem; }
+.static-question { margin: 0.8rem 0 1.2rem; }
+.static-question-text { font-weight: 600; margin-bottom: 0.2rem; }
+.static-question details { margin: 0.4rem 0; }
+img { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+<div class="aru-banner">
+  <a href="https://aru-life-sciences.github.io/bioinformatics/index.html">ARU Bioinformatics</a> › <a href="https://aru-life-sciences.github.io/bioinformatics/site/using_r.html">Using R</a>
+  <p>This is the <strong>read-only</strong> version of an interactive tutorial. To run the exercises and quizzes, <a href="https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/programming/6_capstone/capstone.Rmd" download>download the .Rmd</a>, open it in RStudio and click <strong>Run Document</strong> (<a href="https://aru-life-sciences.github.io/bioinformatics/site/getting_started.html#run-tutorials">how?</a>).</p>
+</div>
+
+
+<h1 class="title toc-ignore">Capstone Project: Penguins of Palmer
+Station</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#welcome-to-the-capstone" id="toc-welcome-to-the-capstone">Welcome to the Capstone!</a></li>
+<li><a href="#step-1-import-and-inspect-the-data" id="toc-step-1-import-and-inspect-the-data">Step 1: Import and inspect
+the data</a>
+<ul>
+<li><a href="#exercise-1.1-basic-inspection" id="toc-exercise-1.1-basic-inspection">Exercise 1.1 — Basic
+inspection</a></li>
+<li><a href="#exercise-1.2-how-many-missing-values" id="toc-exercise-1.2-how-many-missing-values">Exercise 1.2 — How many
+missing values?</a></li>
+</ul></li>
+<li><a href="#step-2-clean-the-data" id="toc-step-2-clean-the-data">Step
+2: Clean the data</a>
+<ul>
+<li><a href="#exercise-2.1-remove-missing-values-and-convert-to-factors" id="toc-exercise-2.1-remove-missing-values-and-convert-to-factors">Exercise
+2.1 — Remove missing values and convert to factors</a></li>
+</ul></li>
+<li><a href="#step-3-summarise-the-data" id="toc-step-3-summarise-the-data">Step 3: Summarise the data</a>
+<ul>
+<li><a href="#exercise-3.1-how-many-of-each-species" id="toc-exercise-3.1-how-many-of-each-species">Exercise 3.1 — How many
+of each species?</a></li>
+<li><a href="#exercise-3.2-mean-body-mass-per-species" id="toc-exercise-3.2-mean-body-mass-per-species">Exercise 3.2 — Mean
+body mass per species</a></li>
+<li><a href="#exercise-3.3-multi-column-summary" id="toc-exercise-3.3-multi-column-summary">Exercise 3.3 — Multi-column
+summary</a></li>
+</ul></li>
+<li><a href="#step-4-filter-the-data" id="toc-step-4-filter-the-data">Step 4: Filter the data</a>
+<ul>
+<li><a href="#exercise-4.1-large-gentoo-penguins" id="toc-exercise-4.1-large-gentoo-penguins">Exercise 4.1 — Large Gentoo
+penguins</a></li>
+</ul></li>
+<li><a href="#step-5-write-a-function" id="toc-step-5-write-a-function">Step 5: Write a function</a>
+<ul>
+<li><a href="#exercise-5.1-a-body-condition-index-function" id="toc-exercise-5.1-a-body-condition-index-function">Exercise 5.1 — A
+body condition index function</a></li>
+</ul></li>
+<li><a href="#step-6-visualise" id="toc-step-6-visualise">Step 6:
+Visualise</a>
+<ul>
+<li><a href="#exercise-6.1-distribution-of-bill-lengths-by-species" id="toc-exercise-6.1-distribution-of-bill-lengths-by-species">Exercise
+6.1 — Distribution of bill lengths by species</a></li>
+<li><a href="#exercise-6.2-scatter-plot-with-species-coloured" id="toc-exercise-6.2-scatter-plot-with-species-coloured">Exercise 6.2 —
+Scatter plot with species coloured</a></li>
+</ul></li>
+<li><a href="#step-7-save-your-results" id="toc-step-7-save-your-results">Step 7: Save your results</a>
+<ul>
+<li><a href="#exercise-7.1-write-a-filtered-dataset" id="toc-exercise-7.1-write-a-filtered-dataset">Exercise 7.1 — Write a
+filtered dataset</a></li>
+</ul></li>
+<li><a href="#congratulations" id="toc-congratulations">Congratulations!</a></li>
+<li><a href="#final-reflection-quiz" id="toc-final-reflection-quiz">Final reflection quiz</a></li>
+</ul>
+</div>
+
+<div id="welcome-to-the-capstone" class="section level2">
+<h2>Welcome to the Capstone!</h2>
+<p>You have now covered all the core building blocks:</p>
+<ul>
+<li>Variables and data types</li>
+<li>Reading and manipulating data frames</li>
+<li>Writing functions</li>
+<li>Producing plots</li>
+</ul>
+<p>In this capstone you will work through a <strong>complete, realistic
+data analysis</strong> from start to finish using the <strong>Palmer
+Penguins</strong> dataset — morphological measurements of 344 penguins
+from three species (<em>Adelie</em>, <em>Chinstrap</em>, and
+<em>Gentoo</em>) on three Antarctic islands.</p>
+<p><strong>Your mission:</strong> Describe the penguins, find patterns
+in their morphology, compare species, and produce a reproducible report
+in code.</p>
+<hr />
+</div>
+<div id="step-1-import-and-inspect-the-data" class="section level2">
+<h2>Step 1: Import and inspect the data</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span></code></pre></div>
+<div id="exercise-1.1-basic-inspection" class="section level3">
+<h3>Exercise 1.1 — Basic inspection</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co"># Answer these questions using R:</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co"># 1. How many rows and columns?</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="fu">dim</span>(___)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co"># 2. What are the column names?</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="fu">colnames</span>(___)</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co"># 3. What types are the columns?</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="fu">str</span>(___)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">dim</span>(penguins_raw)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">colnames</span>(penguins_raw)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">str</span>(penguins_raw)</span></code></pre></div>
+</details>
+</div>
+<div id="exercise-1.2-how-many-missing-values" class="section level3">
+<h3>Exercise 1.2 — How many missing values?</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co"># Count NAs in each column using sapply and is.na</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co"># is.na(x) returns TRUE for each NA; sum() counts them</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="fu">sapply</span>(penguins_raw, <span class="cf">function</span>(col) <span class="fu">sum</span>(___))</span></code></pre></div>
+<details class="hint">
+<summary>
+Show hint
+</summary>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># is.na(col) gives TRUE/FALSE for each element</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co"># sum(is.na(col)) counts the NAs</span></span></code></pre></div>
+</details>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">sapply</span>(penguins_raw, <span class="cf">function</span>(col) <span class="fu">sum</span>(<span class="fu">is.na</span>(col)))</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="step-2-clean-the-data" class="section level2">
+<h2>Step 2: Clean the data</h2>
+<div id="exercise-2.1-remove-missing-values-and-convert-to-factors" class="section level3">
+<h3>Exercise 2.1 — Remove missing values and convert to factors</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co"># 1. Remove rows with any NA values using na.omit()</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(___)</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co"># 2. Convert species, island, and sex to factors</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>penguins<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(penguins<span class="sc">$</span>___)</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>penguins<span class="sc">$</span>island  <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(penguins<span class="sc">$</span>___)</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>penguins<span class="sc">$</span>sex     <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(penguins<span class="sc">$</span>___)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co"># 3. Check the result</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="fu">str</span>(penguins)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>penguins_raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(penguins_url)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(penguins_raw)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>penguins<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(penguins<span class="sc">$</span>species)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>penguins<span class="sc">$</span>island  <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(penguins<span class="sc">$</span>island)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>penguins<span class="sc">$</span>sex     <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(penguins<span class="sc">$</span>sex)</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="fu">str</span>(penguins)</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="step-3-summarise-the-data" class="section level2">
+<h2>Step 3: Summarise the data</h2>
+<div id="exercise-3.1-how-many-of-each-species" class="section level3">
+<h3>Exercise 3.1 — How many of each species?</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># Use table() to count penguins per species</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">table</span>(penguins<span class="sc">$</span>___)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">table</span>(penguins<span class="sc">$</span>species)</span></code></pre></div>
+</details>
+</div>
+<div id="exercise-3.2-mean-body-mass-per-species" class="section level3">
+<h3>Exercise 3.2 — Mean body mass per species</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co"># Use tapply to compute mean body_mass_g per species</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="fu">tapply</span>(<span class="at">X =</span> penguins<span class="sc">$</span>___, <span class="at">INDEX =</span> penguins<span class="sc">$</span>___, <span class="at">FUN =</span> ___)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="fu">tapply</span>(<span class="at">X =</span> penguins<span class="sc">$</span>body_mass_g, <span class="at">INDEX =</span> penguins<span class="sc">$</span>species, <span class="at">FUN =</span> mean)</span></code></pre></div>
+</details>
+</div>
+<div id="exercise-3.3-multi-column-summary" class="section level3">
+<h3>Exercise 3.3 — Multi-column summary</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co"># Use sapply to get mean and SD for all four numeric measurement columns</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>numeric_cols <span class="ot">&lt;-</span> penguins[, <span class="fu">c</span>(<span class="st">&quot;bill_length_mm&quot;</span>, <span class="st">&quot;bill_depth_mm&quot;</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>                              <span class="st">&quot;flipper_length_mm&quot;</span>, <span class="st">&quot;body_mass_g&quot;</span>)]</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="fu">sapply</span>(numeric_cols, <span class="cf">function</span>(col) <span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">___</span>(col), <span class="at">sd =</span> <span class="fu">___</span>(col)))</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>numeric_cols <span class="ot">&lt;-</span> penguins[, <span class="fu">c</span>(<span class="st">&quot;bill_length_mm&quot;</span>, <span class="st">&quot;bill_depth_mm&quot;</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>                              <span class="st">&quot;flipper_length_mm&quot;</span>, <span class="st">&quot;body_mass_g&quot;</span>)]</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="fu">sapply</span>(numeric_cols, <span class="cf">function</span>(col) <span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(col), <span class="at">sd =</span> <span class="fu">sd</span>(col)))</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="step-4-filter-the-data" class="section level2">
+<h2>Step 4: Filter the data</h2>
+<div id="exercise-4.1-large-gentoo-penguins" class="section level3">
+<h3>Exercise 4.1 — Large Gentoo penguins</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co"># Filter to Gentoo penguins with body_mass_g &gt; 5500</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>is_gentoo    <span class="ot">&lt;-</span> penguins<span class="sc">$</span>species ___ <span class="st">&quot;Gentoo&quot;</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>is_large     <span class="ot">&lt;-</span> penguins<span class="sc">$</span>body_mass_g ___ <span class="dv">5500</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>big_gentoo <span class="ot">&lt;-</span> penguins[is_gentoo ___ is_large, ]</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="fu">nrow</span>(big_gentoo)</span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="fu">head</span>(big_gentoo)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>is_gentoo  <span class="ot">&lt;-</span> penguins<span class="sc">$</span>species <span class="sc">==</span> <span class="st">&quot;Gentoo&quot;</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>is_large   <span class="ot">&lt;-</span> penguins<span class="sc">$</span>body_mass_g <span class="sc">&gt;</span> <span class="dv">5500</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>big_gentoo <span class="ot">&lt;-</span> penguins[is_gentoo <span class="sc">&amp;</span> is_large, ]</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="fu">nrow</span>(big_gentoo)</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="fu">head</span>(big_gentoo)</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="step-5-write-a-function" class="section level2">
+<h2>Step 5: Write a function</h2>
+<div id="exercise-5.1-a-body-condition-index-function" class="section level3">
+<h3>Exercise 5.1 — A body condition index function</h3>
+<p>Body Condition Index (BCI) =
+<code>body_mass_g / flipper_length_mm</code></p>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a><span class="co"># Write a function called `body_condition` that:</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="co"># - Takes a data frame with columns body_mass_g and flipper_length_mm</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="co"># - Returns a numeric vector of BCI values (mass / flipper length)</span></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>body_condition <span class="ot">&lt;-</span> <span class="cf">function</span>(df) {</span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>  df<span class="sc">$</span>___ <span class="sc">/</span> df<span class="sc">$</span>___</span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>}</span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co"># Apply it to the penguins data frame</span></span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a>penguins<span class="sc">$</span>bci <span class="ot">&lt;-</span> <span class="fu">body_condition</span>(___)</span>
+<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" tabindex="-1"></a><span class="co"># What is the mean BCI per species?</span></span>
+<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a><span class="fu">tapply</span>(penguins<span class="sc">$</span>bci, penguins<span class="sc">$</span>species, mean)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>body_condition <span class="ot">&lt;-</span> <span class="cf">function</span>(df) {</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  df<span class="sc">$</span>body_mass_g <span class="sc">/</span> df<span class="sc">$</span>flipper_length_mm</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>}</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>penguins<span class="sc">$</span>bci <span class="ot">&lt;-</span> <span class="fu">body_condition</span>(penguins)</span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a><span class="fu">tapply</span>(penguins<span class="sc">$</span>bci, penguins<span class="sc">$</span>species, mean)</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="step-6-visualise" class="section level2">
+<h2>Step 6: Visualise</h2>
+<div id="exercise-6.1-distribution-of-bill-lengths-by-species" class="section level3">
+<h3>Exercise 6.1 — Distribution of bill lengths by species</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="co"># Box plot of bill_length_mm by species using ggplot2</span></span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="co"># Fill by species, use theme_bw()</span></span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins, <span class="fu">aes</span>(<span class="at">x =</span> ___, <span class="at">y =</span> ___, <span class="at">fill =</span> ___)) <span class="sc">+</span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Bill length by species&quot;</span>,</span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a>    <span class="at">x     =</span> ___,</span>
+<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">&quot;Bill length (mm)&quot;</span></span>
+<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> bill_length_mm, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Bill length by species&quot;</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a>    <span class="at">x     =</span> <span class="st">&quot;Species&quot;</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">&quot;Bill length (mm)&quot;</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+</details>
+</div>
+<div id="exercise-6.2-scatter-plot-with-species-coloured" class="section level3">
+<h3>Exercise 6.2 — Scatter plot with species coloured</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co"># Scatter plot: flipper_length_mm (x) vs body_mass_g (y)</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a><span class="co"># Colour by species, add a linear trend line per species</span></span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a><span class="co"># Use facet_wrap by sex</span></span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins,</span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">colour =</span> ___)) <span class="sc">+</span></span>
+<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> ___) <span class="sc">+</span></span>
+<span id="cb21-12"><a href="#cb21-12" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Flipper length vs body mass by sex&quot;</span>,</span>
+<span id="cb21-13"><a href="#cb21-13" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Flipper length (mm)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Body mass (g)&quot;</span>,</span>
+<span id="cb21-14"><a href="#cb21-14" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Species&quot;</span>) <span class="sc">+</span></span>
+<span id="cb21-15"><a href="#cb21-15" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins,</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> sex) <span class="sc">+</span></span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Flipper length vs body mass by sex&quot;</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Flipper length (mm)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Body mass (g)&quot;</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Species&quot;</span>) <span class="sc">+</span></span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="step-7-save-your-results" class="section level2">
+<h2>Step 7: Save your results</h2>
+<div id="exercise-7.1-write-a-filtered-dataset" class="section level3">
+<h3>Exercise 7.1 — Write a filtered dataset</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a><span class="co"># Filter to only Adelie penguins</span></span>
+<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins[penguins<span class="sc">$</span>species ___ <span class="st">&quot;Adelie&quot;</span>, ]</span>
+<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a><span class="co"># Write to a temp CSV (no row names)</span></span>
+<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.csv&quot;</span>)</span>
+<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a><span class="fu">write.csv</span>(<span class="at">x =</span> ___, <span class="at">file =</span> tmp, <span class="at">row.names =</span> ___)</span>
+<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a><span class="co"># Read back and confirm</span></span>
+<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(tmp)</span>
+<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Rows saved:&quot;</span>, <span class="fu">nrow</span>(result), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a><span class="fu">table</span>(result<span class="sc">$</span>species)</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>penguins_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv&quot;</span></span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(<span class="fu">read.csv</span>(penguins_url))</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins[penguins<span class="sc">$</span>species <span class="sc">==</span> <span class="st">&quot;Adelie&quot;</span>, ]</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>tmp <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.csv&quot;</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a><span class="fu">write.csv</span>(<span class="at">x =</span> adelie, <span class="at">file =</span> tmp, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(tmp)</span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Rows saved:&quot;</span>, <span class="fu">nrow</span>(result), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="fu">table</span>(result<span class="sc">$</span>species)</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="congratulations" class="section level2">
+<h2>Congratulations!</h2>
+<p>You have completed a full data analysis workflow:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Imported</strong> a real dataset from the web</li>
+<li><strong>Inspected</strong> its structure and identified missing
+values</li>
+<li><strong>Cleaned</strong> the data by removing NAs and fixing column
+types</li>
+<li><strong>Summarised</strong> key variables by group using
+<code>tapply</code> and <code>sapply</code></li>
+<li><strong>Filtered</strong> the data with logical indexing</li>
+<li><strong>Wrote a function</strong> to compute a new biological
+variable</li>
+<li><strong>Visualised</strong> distributions and relationships with
+ggplot2</li>
+<li><strong>Saved</strong> a filtered result to disk</li>
+</ol>
+<p>These are the steps of almost every real data analysis. Well
+done!</p>
+</div>
+<div id="final-reflection-quiz" class="section level2">
+<h2>Final reflection quiz</h2>
+<div class="static-quiz">
+<p class="static-quiz-caption">Quiz</p>
+<div class="static-question">
+<p class="static-question-text">Which function removes rows with any NA values?</p>
+<ol type="A">
+<li><code>na.omit()</code></li>
+<li><code>remove.na()</code></li>
+<li><code>filter_na()</code></li>
+<li><code>drop_na()</code> (tidyverse only, not base R)</li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+<code>na.omit()</code>
+</p>
+<ul>
+<li>
+<code>drop_na()</code> (tidyverse only, not base R)
+: 
+Correct that drop_na() exists but it&#39;s tidyverse — na.omit() is base R.
+</li>
+</ul>
+</details>
+</div>
+<div class="static-question">
+<p class="static-question-text">You want the mean of a column, grouped by species. Which function is best?</p>
+<ol type="A">
+<li><code>tapply()</code></li>
+<li><code>sapply()</code></li>
+<li><code>apply()</code> with MARGIN = 2</li>
+<li><code>lapply()</code></li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+<code>tapply()</code>
+</p>
+</details>
+</div>
+<div class="static-question">
+<p class="static-question-text">In ggplot2, how do you create separate panels per sex?</p>
+<ol type="A">
+<li><code>facet_wrap(~ sex)</code></li>
+<li><code>panel(sex)</code></li>
+<li><code>aes(panel = sex)</code></li>
+<li><code>split_by(sex)</code></li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+<code>facet_wrap(~ sex)</code>
+</p>
+</details>
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

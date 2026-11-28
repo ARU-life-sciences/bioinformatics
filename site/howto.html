@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>How do I…? · ARU Bioinformatics</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="getting_started.html">Get started</a>
+      <a href="general.html">Terminal</a>
+      <a href="using_r.html">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html">Bioinformatics</a>
+      <a href="git.html">Git</a>
+      <a href="howto.html" class="current">How do I…?</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+    <h1>How do I…?</h1>
+    <p class="subtitle">Quick answers to the questions we're asked most, and worked examples from ARU lecturers</p>
+  </header>
+
+  <main>
+    <p class="lead">Click a question to see the answer. Each answer links to the tutorial that explains it
+      properly. Can't find your question? Check the <a href="glossary.html">glossary</a>, then
+      <a href="getting_started.html#help">ask for help</a>.</p>
+
+    <ul class="toc-inline">
+      <li><a href="#terminal">The terminal</a></li>
+      <li><a href="#r">R and RStudio</a></li>
+      <li><a href="#stats">Statistics</a></li>
+      <li><a href="#bioinf">Bioinformatics</a></li>
+      <li><a href="#examples">Worked examples</a></li>
+    </ul>
+
+    <h2 id="terminal">The terminal</h2>
+    <div class="faq">
+      <details>
+        <summary>…find out where I am, and what's here?</summary>
+        <p><code>pwd</code> prints the folder you're in, and <code>ls</code> lists what's in it. Use <code>ls -lh</code> to
+          see sizes and dates too. See <a href="../general/the_basics/pdf/the_basics.pdf">The basics</a>.</p>
+      </details>
+      <details>
+        <summary>…get to a folder I can see in Finder or File Explorer?</summary>
+        <p><strong>Mac:</strong> type <code>cd </code> (with a space after it), drag the folder from Finder onto the
+          Terminal window, and press <kbd>Enter</kbd>. To go the other way, <code>open .</code> opens the current folder
+          in Finder.</p>
+        <p><strong>Windows (WSL):</strong> your Windows drives are under <code>/mnt/</code>. For example, your Windows
+          Desktop is usually <code>/mnt/c/Users/&lt;your name&gt;/Desktop</code>. <code>explorer.exe .</code> opens the
+          current folder in File Explorer.</p>
+      </details>
+      <details>
+        <summary>…find a file when I don't know where it is?</summary>
+        <pre><code>find ~ -name "*growth*.csv"</code></pre>
+        <p>This searches your home folder (<code>~</code>) for any file whose name contains <em>growth</em> and ends
+          in <em>.csv</em>.</p>
+      </details>
+      <details>
+        <summary>…stop a command that won't finish, or escape from a screen I'm stuck in?</summary>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop a running command. Inside <code>less</code> or a <code>man</code>
+          page, press <kbd>q</kbd>. Stuck in <code>vim</code>? Press <kbd>Esc</kbd>, type <code>:q!</code> and press
+          <kbd>Enter</kbd>. Stuck in <code>nano</code>? Press <kbd>Ctrl</kbd> + <kbd>X</kbd>.</p>
+      </details>
+      <details>
+        <summary>…count the sequences in a FASTA file?</summary>
+        <pre><code>grep -c "&gt;" sequences.fasta</code></pre>
+        <p>Every FASTA record starts with a <code>&gt;</code> header line, so counting those lines counts the
+          sequences. Keep the quotes: without them, the shell reads <code>&gt;</code> as redirection and overwrites
+          your file. See <a href="../general/file_manipulation/pdf/file_manipulation.pdf">Working with FASTA files</a>.</p>
+      </details>
+      <details>
+        <summary>…count the reads in a (gzipped) FASTQ file?</summary>
+        <pre><code>echo $(( $(gunzip -c reads.fastq.gz | wc -l) / 4 ))</code></pre>
+        <p>Each FASTQ read takes exactly four lines, so divide the number of lines by four. Don't use
+          <code>grep -c "@"</code>: <code>@</code> can also appear in the quality line. See
+          <a href="../fundamentals/file_formats/pdf/file_formats.pdf">Biological file formats</a>.</p>
+      </details>
+      <details>
+        <summary>…download a file, or unpack a <code>.gz</code>, <code>.tar.gz</code> or <code>.zip</code>?</summary>
+        <pre><code>curl -L -O https://example.org/data.tar.gz   # download
+gunzip file.fasta.gz                          # .gz  → file.fasta
+tar -xzf data.tar.gz                          # .tar.gz → its folder
+unzip data.zip                                # .zip</code></pre>
+        <p>See <a href="../general/fetch/pdf/fetch.pdf">Downloading and unpacking data</a>.</p>
+      </details>
+      <details>
+        <summary>…fix <em>Permission denied</em>?</summary>
+        <p>For a script you wrote, make it executable with <code>chmod +x my_script.sh</code>, then run it with
+          <code>./my_script.sh</code>, or run <code>bash my_script.sh</code> instead. If you're trying to write a file,
+          check that you're in a folder you own (your home folder, <code>~</code>). See
+          <a href="../general/permissions/pdf/permissions.pdf">Permissions</a>.</p>
+      </details>
+      <details>
+        <summary>…fix <em>command not found</em>?</summary>
+        <p>Check in this order: (1) a typo, since capitals matter; (2) the software isn't installed; (3) it's
+          installed in a conda environment you haven't activated (<code>conda activate &lt;name&gt;</code>); (4) the
+          program isn't on your <code>$PATH</code>. See <a href="../general/shell/pdf/shell.pdf">The shell
+            environment</a>.</p>
+      </details>
+      <details>
+        <summary>…run the same command on lots of files?</summary>
+        <pre><code>for f in *.fasta; do
+  echo "$f" $(grep -c "&gt;" "$f")
+done</code></pre>
+        <p>That's a <code>for</code> loop. See <a href="../general/scripting/pdf/scripting.pdf">Writing scripts</a>.</p>
+      </details>
+    </div>
+
+    <h2 id="r">R and RStudio</h2>
+    <div class="faq">
+      <details>
+        <summary>…install and load a package?</summary>
+        <pre><code>install.packages("ggplot2")   # once per computer
+library(ggplot2)              # every time you start R</code></pre>
+        <p>Installing is like buying a book. Loading it with <code>library()</code> is like taking it off the shelf, and
+          you have to do that every session.</p>
+      </details>
+      <details>
+        <summary>…set my working directory, so R can find my files?</summary>
+        <p>Best: use an <strong>RStudio Project</strong> (<em>File → New Project…</em>). Opening the project sets
+          the working directory to the project folder automatically. Otherwise, use <em>Session → Set Working
+            Directory → Choose Directory…</em>. Check where R is looking with <code>getwd()</code> and what's there with
+          <code>list.files()</code>. See <a href="getting_started.html#organise">Organise your work</a>.</p>
+      </details>
+      <details>
+        <summary>…read in a CSV or Excel file?</summary>
+        <pre><code>d &lt;- read.csv("data/my_data.csv")
+
+# Excel: install.packages("readxl") first
+d &lt;- readxl::read_excel("data/my_data.xlsx", sheet = 1)</code></pre>
+        <p>Then always check it with <code>str(d)</code> and <code>head(d)</code>. See
+          <a href="../R/programming/2_working_with_dataframes/htmls/reading_and_viewing.html">Reading and viewing data</a>.
+        </p>
+      </details>
+      <details>
+        <summary>…look at my data?</summary>
+        <p><code>head(d)</code> shows the first rows, <code>str(d)</code> the column types, <code>summary(d)</code> a summary of
+          every column, and <code>View(d)</code> opens a spreadsheet-style viewer in RStudio.</p>
+      </details>
+      <details>
+        <summary>…save a plot for my report?</summary>
+        <pre><code># ggplot2: saves the most recent plot
+ggsave("results/figure1.png", width = 15, height = 10, units = "cm", dpi = 300)
+
+# base R
+png("results/figure1.png", width = 15, height = 10, units = "cm", res = 300)
+plot(d$height, d$weight)
+dev.off()</code></pre>
+        <p>Or use <em>Export</em> in RStudio's Plots pane. Code is better, though, because it gives you the same
+          size every time.</p>
+      </details>
+      <details>
+        <summary>…fix <em>object 'x' not found</em> or <em>could not find function</em>?</summary>
+        <p><em>object not found</em>: check the spelling and capitals, and make sure you ran the line that created
+          the object. <em>could not find function</em>: you probably haven't run <code>library()</code> for the package
+          that provides the function. See <a href="../R/programming/5_reading_errors/htmls/reading_errors.html">Reading
+            error messages</a>.</p>
+      </details>
+      <details>
+        <summary>…deal with missing values (<code>NA</code>)?</summary>
+        <pre><code>mean(d$height, na.rm = TRUE)   # ignore NAs in a calculation
+sum(is.na(d$height))           # how many are missing?
+d_complete &lt;- na.omit(d)       # drop rows with any NA</code></pre>
+      </details>
+      <details>
+        <summary>…turn my R Markdown into a Word, HTML or PDF report?</summary>
+        <p>Click the small arrow next to <strong>Knit</strong> and choose the format. Knitting runs all your code
+          from scratch in a fresh session, so if it fails, something in your document depends on code you only ran
+          in the console.</p>
+      </details>
+      <details>
+        <summary>…cite R and the packages I used?</summary>
+        <pre><code>citation()            # R itself
+citation("ggplot2")   # a package
+R.version.string      # the version number to report</code></pre>
+      </details>
+    </div>
+
+    <h2 id="stats">Statistics</h2>
+    <div class="faq">
+      <details>
+        <summary>…choose the right statistical test?</summary>
+        <p>Start with the type of your response variable and your explanatory variable(s), then use the decision
+          table and flowchart in <a href="../R/statistics/0_which_test/htmls/which_test.html">Which statistical
+            test?</a>.</p>
+      </details>
+      <details>
+        <summary>…check whether my data are normally distributed?</summary>
+        <p>Look first: plot a histogram (<code>hist()</code>) and a Q–Q plot (<code>qqnorm()</code> then <code>qqline()</code>).
+          Then, if you need a formal test, use <code>shapiro.test()</code>. See the normality sections in
+          <a href="../R/statistics/0_which_test/htmls/which_test.html">Which statistical test?</a> and
+          <a href="../R/statistics/4_t-test_ANOVA_Mann-Whitney_Kruskal-Wallis/htmls/t-test_anova_mann-whitney_kruskal-wallis.html">t-test
+            and ANOVA</a>.</p>
+      </details>
+      <details>
+        <summary>…report a statistical result in my write-up?</summary>
+        <p>Give the test statistic, degrees of freedom, p-value and an effect size, in plain language. For example:
+          <em>"Males were taller than females (t(48) = 2.31, p = 0.025)."</em> The
+          <a href="../R/statistics/0_which_test/htmls/which_test.html">Which statistical test?</a> guide has a section on
+          reporting p-values and effect sizes.</p>
+      </details>
+      <details>
+        <summary>…plot the predictions from my GLM?</summary>
+        <p>See the worked example <a href="../how_to/poisson_glm_plot_predictions/htmls/poisson_glm_example.html">Poisson
+            GLM predictions</a> below.</p>
+      </details>
+    </div>
+
+    <h2 id="bioinf">Bioinformatics</h2>
+    <div class="faq">
+      <details>
+        <summary>…get the sequence of a gene or protein?</summary>
+        <p>Search for it at <a href="https://www.ncbi.nlm.nih.gov/">NCBI</a> (DNA or protein), at
+          <a href="https://www.uniprot.org/">UniProt</a> (protein) or at <a href="https://www.ensembl.org/">Ensembl</a>
+          (genes in their genome context). Each lets you download the sequence as FASTA. From the command line,
+          UniProt is one line:</p>
+        <pre><code>curl -o P69905.fasta https://rest.uniprot.org/uniprotkb/P69905.fasta</code></pre>
+      </details>
+      <details>
+        <summary>…find out what an unknown sequence is?</summary>
+        <p>Search it against a database with BLAST. See <a href="../fundamentals/blast/pdf/blast.pdf">Searching databases
+            with BLAST</a>.</p>
+      </details>
+      <details>
+        <summary>…compare the same gene across species?</summary>
+        <p>Align the sequences with a multiple sequence aligner such as Clustal Omega, then build a tree. See
+          <a href="../fundamentals/msa_phylogeny/pdf/msa_phylogeny.pdf">Sequence alignment and phylogenetic trees</a>.</p>
+      </details>
+      <details>
+        <summary>…install bioinformatics software like samtools or BWA?</summary>
+        <p>Use conda with the bioconda channel, inside its own environment:</p>
+        <pre><code>conda create -n mapping -c conda-forge -c bioconda samtools bwa
+conda activate mapping</code></pre>
+        <p>The <a href="../fundamentals/reads_to_variants/pdf/reads_to_variants.pdf">reads-to-variants tutorial</a> covers
+          installing conda itself.</p>
+      </details>
+      <details>
+        <summary>…look at my read alignments or variants?</summary>
+        <p>Load your BAM file (with its <code>.bai</code> index) and your VCF file into <a href="https://igv.org/app/">IGV</a>,
+          which runs in your browser or as a desktop app.</p>
+      </details>
+    </div>
+
+    <h2 id="examples">Worked examples</h2>
+    <p>Longer, start-to-finish examples written by ARU lecturers.</p>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="../how_to/poisson_glm_plot_predictions/htmls/poisson_glm_example.html">Plot the predictions of a
+            Poisson GLM</a></h3>
+        <p>Fit a Poisson GLM of heart rate against height using the class data, then turn its predictions and
+          confidence intervals into a clear plot.</p>
+        <div class="actions">
+          <a class="button" href="../how_to/poisson_glm_plot_predictions/htmls/poisson_glm_example.html">Read</a>
+          <a class="button secondary" href="../how_to/poisson_glm_plot_predictions/poisson_glm_example.Rmd" download>Download .Rmd</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3><a href="../how_to/analyse_cell_culture_absorbance_data/analysis/htmls/analyse_cell_culture_absorbance_data.html">Analyse
+            cell-culture absorbance data</a></h3>
+        <p>Lay out plate-reader data from a crystal violet assay, read it into R and plot it. Then test for an
+          effect of concentration with ANOVA (using plate as a blocking factor) and Tukey post-hoc tests, and report
+          the result.</p>
+        <div class="actions">
+          <a class="button"
+            href="../how_to/analyse_cell_culture_absorbance_data/analysis/htmls/analyse_cell_culture_absorbance_data.html">Read</a>
+          <a class="button secondary" href="../how_to/analyse_cell_culture_absorbance_data/data/dummy_data.csv" download>Example data</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
+  </footer>
+</body>
+
+</html>

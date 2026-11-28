@@ -47,12 +47,12 @@ leaving the page.
 - **basic_plots.Rmd** — Base R: histograms, scatter plots, bar plots, box plots
 - **more_advanced_plots.Rmd** — ggplot2: grammar of graphics, geoms, faceting, themes
 
-### 5. Reading Error Messages *(new)*
+### 5. Reading Error Messages
 `5_reading_errors/`
 
 - **reading_errors.Rmd** — The 5 most common errors; warnings vs messages; how to get help
 
-### 6. Capstone Project *(new)*
+### 6. Capstone Project
 `6_capstone/`
 
 - **capstone.Rmd** — End-to-end analysis of the Palmer Penguins dataset:
@@ -85,9 +85,10 @@ learnr::run_tutorial("1_variables_datatypes_classes/variables.Rmd")
 Or use the **Tutorial** pane in RStudio (top-right panel → Tutorial tab) if
 the tutorials are installed as a package.
 
-> **Note:** If you are viewing a compiled HTML file (`htmls/` subdirectory),
-> the code will not be interactive. Run the `.Rmd` file directly for the full
-> learnr experience.
+> **Note:** The HTML files in each `htmls/` folder are the read-only versions
+> shown on the website. They are built by `R/render_site.R` (run
+> `bash R/render_htmls.bash`), so don't edit them by hand. Run the `.Rmd` file
+> directly for the full learnr experience.
 
 ---
 

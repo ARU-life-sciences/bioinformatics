@@ -1,0 +1,58 @@
+/* Extra styles for the R Markdown pages built by R/render_site.R.
+   They sit on top of Simple CSS (https://simplecss.org), like the rest of the site. */
+
+.aru-banner {
+  background: var(--accent-bg);
+  border-left: 6px solid #ffd100;
+  padding: 0.8rem 1rem;
+  margin: 1.5rem 0;
+  border-radius: 4px;
+}
+.aru-banner p { margin: 0.4rem 0 0; }
+
+/* rmarkdown puts the title in a div rather than a <header> */
+.title { margin-top: 1rem; }
+#TOC {
+  background: var(--accent-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+}
+#TOC ul { margin: 0.2rem 0; }
+
+/* Keep pandoc's syntax colours readable in dark mode by always
+   drawing code on a light background. */
+div.sourceCode, pre, pre code {
+  background: #f6f8fa !important;
+  color: #1f2328;
+}
+pre { border: 1px solid #d0d7de; border-radius: 6px; padding: 0.8rem 1rem; }
+pre code { padding: 0; border: 0; }
+
+.exercise-label { font-weight: bold; margin-top: 1.5rem; }
+.exercise-label::before { content: "\270E  "; }
+
+details.hint, details.solution {
+  margin: 0.4rem 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+}
+details.solution { border-left: 5px solid #3c9a3c; }
+details.hint { border-left: 5px solid #ffd100; }
+details > summary { cursor: pointer; font-weight: bold; }
+
+.static-quiz {
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  margin: 1.5rem 0;
+}
+.static-quiz-caption { font-weight: bold; font-size: 1.15rem; margin-bottom: 0.2rem; }
+.static-question { margin: 0.8rem 0 1.2rem; }
+.static-question-text { font-weight: 600; margin-bottom: 0.2rem; }
+.static-question details { margin: 0.4rem 0; }
+
+img { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; }

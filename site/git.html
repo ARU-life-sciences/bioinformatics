@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-GB">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <title>ARU Bioinformatics</title>
-  <script>hljs.highlightAll();</script>
+  <link rel="stylesheet" href="css/site.css">
+  <title>Git and GitHub · ARU Bioinformatics</title>
 </head>
 
 <body>
   <header>
     <nav>
       <a href="../index.html">Home</a>
-      <a href="../site/news.html" class="current">News</a>
-      <a href="https://github.com/ARU-life-sciences/bioinformatics"><svg class="icon" viewBox="0 0 32 32" width=20
-          height=20>
-          <path
-            d="M16 0.395c-8.836 0-16 7.163-16 16 0 7.069 4.585 13.067 10.942 15.182 0.8 0.148 1.094-0.347 1.094-0.77 0-0.381-0.015-1.642-0.022-2.979-4.452 0.968-5.391-1.888-5.391-1.888-0.728-1.849-1.776-2.341-1.776-2.341-1.452-0.993 0.11-0.973 0.11-0.973 1.606 0.113 2.452 1.649 2.452 1.649 1.427 2.446 3.743 1.739 4.656 1.33 0.143-1.034 0.558-1.74 1.016-2.14-3.554-0.404-7.29-1.777-7.29-7.907 0-1.747 0.625-3.174 1.649-4.295-0.166-0.403-0.714-2.030 0.155-4.234 0 0 1.344-0.43 4.401 1.64 1.276-0.355 2.645-0.532 4.005-0.539 1.359 0.006 2.729 0.184 4.008 0.539 3.054-2.070 4.395-1.64 4.395-1.64 0.871 2.204 0.323 3.831 0.157 4.234 1.026 1.12 1.647 2.548 1.647 4.295 0 6.145-3.743 7.498-7.306 7.895 0.574 0.497 1.085 1.47 1.085 2.963 0 2.141-0.019 3.864-0.019 4.391 0 0.426 0.288 0.925 1.099 0.768 6.354-2.118 10.933-8.113 10.933-15.18 0-8.837-7.164-16-16-16z">
-          </path>
-        </svg> GitHub</a>
-
+      <a href="getting_started.html">Get started</a>
+      <a href="general.html">Terminal</a>
+      <a href="using_r.html">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html">Bioinformatics</a>
+      <a href="git.html" class="current">Git</a>
+      <a href="howto.html">How do I…?</a>
+      <a href="glossary.html">Glossary</a>
     </nav>
     <h1><code class="language-bash">git</code> and GitHub</h1>
+    <p class="subtitle">Version control for your code, data and writing</p>
   </header>
 
   <main>
@@ -32,8 +32,8 @@
       use git to version control their software, and GitHub to make it available to a wide audience. This is important
       so other people can see what you are working on, and can lead to collaborations in longer term. In addition, many
       journals require source code to be published, and if they don't require it, it's a good idea to do so anyway for
-      reproducibility. The link at the top right of this page will take you to the home of this website, which is
-      version controlled using <code class="language-bash">git</code> and published to the world using GitHub.
+      reproducibility. This website is itself version controlled using <code class="language-bash">git</code> and published to the
+      world using GitHub: follow the <em>Source on GitHub</em> link at the bottom of any page to see it.
     </p>
 
     <p> As with many things, learning basic <code class="language-bash">git</code> is quite easy, but <a
@@ -47,6 +47,7 @@
       <li><a href="#create">Creating a new repository</a></li>
       <li><a href="#basic">Basic idea</a></li>
       <li><a href="#readme">Adding a README</a></li>
+      <li><a href="#further">Using git from RStudio, and going further</a></li>
     </ul>
 
 
@@ -64,8 +65,7 @@
         have
         <code class="language-bash">git</code> installed on it already. Failing that, <code
           class="language-bash">git</code> BASH is a good alternative. Install
-        that <a href="https://gitforwindows.org/">here</a>. Provided that you are not crippled by the security system of
-        your computer, this should be relatively easy to do.
+        that <a href="https://gitforwindows.org/">here</a>. As long as your computer's security settings allow you to install software, this should be straightforward.
       </p>
 
       <p>Once you have installed
@@ -109,7 +109,7 @@ git branch -M main
 git push -u origin main</code></pre>
 
       <p><code class="language-bash">git remote add origin</code> tells your computer where the remote repository is
-        (i.e. on GitHub). After running this, the lcoal repository is linked to the remote one.
+        (i.e. on GitHub). After running this, the local repository is linked to the remote one.
         <code class="language-bash">git branch -M main</code> renames the default branch from <code
           class="language-bash">master</code> to <code class="language-bash">main</code>.
         We will consider branches much later, but for now think of them as copies of the repository under different
@@ -136,7 +136,7 @@ git push -u origin main</code></pre>
         stage if we want to. A core idea in <code class="language-bash">git</code> is that we make incremental changes
         to our
         repository which we can easily reason with. Adding a file to the stage is necessary, but doesn't
-        actually do anything by itself. We need to commit these changes. Commiting changes adds the change
+        actually do anything by itself. We need to commit these changes. Committing changes adds the change
         to our local log file. Let's do it:</p>
 
       <pre><code class="language-bash">git commit -m "Add hello.txt"</code></pre>
@@ -146,7 +146,7 @@ git push -u origin main</code></pre>
         descriptive if you can.
       </p>
 
-      <p>We have added and commited our changes to the local repository. Check the message log using
+      <p>We have added and committed our changes to the local repository. Check the message log using
         <code class="language-bash">git log</code>. You should see the message you just made.
       </p>
 
@@ -191,10 +191,28 @@ git push -u origin main</code></pre>
 
     </div>
 
+    <div id="further">
+      <h2>Using git from RStudio, and going further</h2>
+      <p>RStudio has git built in. Create a project with <em>File → New Project → Version Control</em>, and you get a
+        <em>Git</em> pane where you can stage, commit, push and pull with buttons. It runs the same commands you've
+        just learnt.</p>
+      <ul>
+        <li><a href="https://happygitwithr.com/">Happy Git and GitHub for the useR</a>: the standard guide to using git
+          with R and RStudio.</li>
+        <li><a href="https://swcarpentry.github.io/git-novice/">Software Carpentry: Version Control with Git</a>: a
+          longer, beginner-friendly lesson that covers collaboration and conflicts.</li>
+        <li><a href="https://learngitbranching.js.org/">Learn Git Branching</a>: an interactive, visual way to
+          understand branches.</li>
+        <li><a href="https://skills.github.com/">GitHub Skills</a>: short hands-on courses run inside GitHub itself.</li>
+      </ul>
+    </div>
+
   </main>
 
   <footer>
-    <p>Presented by Max Carter-Brown & Jason Hodgson</p>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
   </footer>
 </body>
 

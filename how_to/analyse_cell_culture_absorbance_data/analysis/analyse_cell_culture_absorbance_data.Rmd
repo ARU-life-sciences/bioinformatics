@@ -11,11 +11,31 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # Introduction
 
+A **crystal violet assay** is a quick, cheap way to estimate how many cells are growing in each well of a
+culture plate. The dye stains the cells stuck to the bottom of the well. After washing and dissolving the
+dye, the **absorbance** measured by a plate reader is proportional to the amount of cell biomass. More
+cells means more dye, which means a higher absorbance.
+
+A typical experiment asks: *does a treatment (a drug, say) change cell growth, and does the effect depend on
+its concentration?* Cells are grown with several concentrations of the treatment, with many replicate wells
+at each concentration, often spread across more than one plate.
+
+In this how-to we will:
+
+1. lay out the plate-reader data in a format R can use
+2. read it into R and check it
+3. visualise it
+4. test whether concentration affects absorbance, while accounting for differences between plates
+5. report the result.
+
+The example data are made up, but they have the same structure as a real assay: four concentrations (0, 10,
+20 and 40), 24 replicate wells per concentration on each of two plates.
+
 # Formatting your data
 
-It is important that you record your data table in the correct format. In data science, it is standard to record data following very simple rules: **observations are represented as rows, variables are represented as columns**. For your cell culture data you only have four variables. You have two necessary variables: 1) *concentration*, and 2) *absorbance*. You also have two less obvious variable which are the *plate* that each replicate was run on, and the *well* on the plate that each sample was run in. Even though these last two variables are not intentionally part of your experimental design, it may be important to consider them in your analysis, because crystal violet assays are known to vary between plates, and also the position on the plate (e.g. outer wells versus inner) are also know to effect the results.
+It is important that you record your data table in the correct format. In data science, it is standard to record data following very simple rules: **observations are represented as rows, variables are represented as columns**. For your cell culture data you only have four variables. You have two necessary variables: 1) *concentration*, and 2) *absorbance*. You also have two less obvious variables, which are the *plate* that each replicate was run on, and the *well* on the plate that each sample was run in. Even though these last two variables are not intentionally part of your experimental design, it may be important to consider them in your analysis, because crystal violet assays are known to vary between plates, and the position on the plate (e.g. outer wells versus inner) is also known to affect the results.
 
-In your experimental design, *absorbance* is your dependent variable, because this is your measure of the number of cells, and this is the thing you are ultimately interested in. *Concentration* is your independent variable, because this is what you are manipulating in your experimental design. Both *plate* and *well* are also independent variables because these are being controlled by the experimenter. You are hypothesising that the concentration of the treatment is affecting the number of cells
+In your experimental design, *absorbance* is your dependent variable, because this is your measure of the number of cells, and this is the thing you are ultimately interested in. *Concentration* is your independent variable, because this is what you are manipulating in your experimental design. Both *plate* and *well* are also independent variables because these are being controlled by the experimenter. You are hypothesising that the concentration of the treatment is affecting the number of cells.
 
 Thus, each of your replicates should be a row in the data, and each row should contain a *concentration* (the treatment), an *absorbance* (the measurement), the *plate* ID, and the *well* ID. Your data table should be stored in a separate file that looks something like this:
 
@@ -32,20 +52,48 @@ Thus, each of your replicates should be a row in the data, and each row should c
 
 : Example Crystal Violet Assay data
 
+Save the table as a `.csv` file (in Excel: *File → Save As → CSV*). Avoid merged cells, colours, units in
+the cells (write `0.98`, not `0.98 AU`) and extra notes below the table: R can't read any of them.
+
 # Reading in your data
 
-If your data are stored in the correct format, it is very easy to read your data into R using the `read.csv()` function. To use this function it is important to know the relative path from your analysis file (Your R Markdown document) to your data file (the .csv file). We suggest setting up a folder on your computer for your project, and then having a "data" folder where your raw data file lives, and an "analysis" folder
+If your data are stored in the correct format, it is very easy to read your data into R using the `read.csv()` function. To use this function it is important to know the relative path from your analysis file (your R Markdown document) to your data file (the .csv file). We suggest setting up a folder on your computer for your project, and then having a "data" folder where your raw data file lives, and an "analysis" folder where this R Markdown file lives:
+
+```
+my_project/
+├── data/
+│   └── dummy_data.csv
+└── analysis/
+    └── analyse_cell_culture_absorbance_data.Rmd
+```
+
+From the `analysis` folder, the data file is at `../data/dummy_data.csv`, where `..` means "go up one folder".
 
 ```{r}
 # read in the data and save it to an object called d
 d <- read.csv(file="../data/dummy_data.csv")
-#d <- read.csv(file="../data/cell_culture_dummy_data.csv")
+
+# plate is a grouping variable, so store it as a factor
+d$plate <- as.factor(d$plate)
 
 # examine the structure of the data
 str(d)
 ```
 
-The `str()` command shows that there are 96 observations of 3 variables. The three variables are *plate*, *concentration*, and *absorbance.*
+The `str()` command shows that there are `r nrow(d)` observations (wells) of `r ncol(d)` variables:
+*concentration*, *absorbance*, *plate* and *well*. Always check this matches what you expect. If a number
+column shows up as `chr` (text), there is probably a typo or a unit somewhere in that column of your
+spreadsheet.
+
+Count how many wells you have for each concentration on each plate:
+
+```{r}
+table(d$concentration, d$plate)
+```
+
+# Visualising your data
+
+Always plot your data before running any test. A box plot shows how absorbance changes with concentration:
 
 ```{r}
 library(ggplot2)
@@ -59,23 +107,127 @@ my_boxplot <- ggplot(data=d, aes(x=as.factor(concentration), y=absorbance)) +
 print(my_boxplot)
 ```
 
+Absorbance, and so the number of cells, falls as the concentration increases: only slightly at 10, then
+sharply at 20 and 40. Colouring the points by plate shows whether the two plates behave differently:
+
 ```{r}
 my_scatter <- ggplot(data=d, aes(x=concentration, y=absorbance, colour=plate)) +
                 geom_point(size=2, position=position_dodge(width=2)) +
                 theme_bw() +
                 xlab("concentration") +
-                ylab("absrobance")
+                ylab("absorbance")
 
 print(my_scatter)
 ```
 
+The plates follow the same pattern, but plate 2 reads slightly higher overall. That's a common batch effect,
+and it's why we keep track of the plate.
+
+# Summarising your data
+
+The mean and standard deviation of absorbance for each concentration on each plate:
+
 ```{r}
+summary_table <- aggregate(absorbance ~ concentration + plate, data = d,
+                           FUN = function(x) c(mean = mean(x), sd = sd(x)))
+summary_table
+```
+
+# Testing for an effect of concentration
+
+We want to know whether mean absorbance differs between concentrations. We have one numeric response
+(*absorbance*) and a categorical treatment with four levels (*concentration*), so we use an **ANOVA**. See
+the [t-test and ANOVA tutorial](https://aru-life-sciences.github.io/bioinformatics/R/statistics/4_t-test_ANOVA_Mann-Whitney_Kruskal-Wallis/htmls/t-test_anova_mann-whitney_kruskal-wallis.html)
+if you need a refresher.
+
+We also include *plate* in the model as a **blocking factor**. We're not interested in the plate effect
+itself, but including it removes the plate-to-plate variation from the error, which makes the test of
+concentration more sensitive. We use `factor(concentration)` so that R treats the four concentrations as
+groups rather than as a number.
+
+```{r}
+model <- aov(absorbance ~ factor(concentration) + plate, data = d)
+summary(model)
+```
+
+## Checking the assumptions
+
+ANOVA assumes the **residuals** (the differences between each well and its group mean) are roughly normally
+distributed with similar spread in every group. Check this with plots:
+
+```{r, fig.width=8, fig.height=4}
+par(mfrow = c(1, 2))
+hist(residuals(model), main = "Residuals", xlab = "residual")
+qqnorm(residuals(model)); qqline(residuals(model))
+par(mfrow = c(1, 1))
+```
+
+The histogram is roughly bell-shaped and the points lie close to the line in the Q–Q plot, so the
+assumption is reasonable. If your residuals were badly skewed, you could use a non-parametric
+Kruskal–Wallis test instead (`kruskal.test(absorbance ~ factor(concentration), data = d)`).
+
+## Which concentrations differ?
+
+The ANOVA tells us that *at least one* concentration differs from the others, but not which ones. A Tukey
+post-hoc test compares every pair of concentrations, correcting for doing many comparisons at once:
+
+```{r}
+TukeyHSD(model, which = "factor(concentration)")
+```
+
+Each row is one comparison. `diff` is the difference in mean absorbance, `lwr` and `upr` give its 95%
+confidence interval, and `p adj` is the adjusted p-value.
+
+Look carefully at the `10-0` row. Its confidence interval includes zero and its adjusted p-value is above
+0.05, so **we have no good evidence that the lowest concentration reduces growth**. Every other pair differs
+clearly. The overall ANOVA alone would not have told you this.
+
+# Reporting your result
+
+```{r, include=FALSE}
+tab <- summary(model)[[1]]
+f_conc <- round(tab["factor(concentration)", "F value"], 1)
+df1 <- tab["factor(concentration)", "Df"]
+df2 <- tab["Residuals", "Df"]
+tukey <- TukeyHSD(model, which = "factor(concentration)")[[1]]
+p_10 <- signif(tukey["10-0", "p adj"], 2)
+means <- tapply(d$absorbance, d$concentration, mean)
+pct_40 <- round(100 * means["40"] / means["0"])
+```
+
+Report the test, the test statistic with its degrees of freedom, the p-value, and what it means
+biologically. For example:
+
+> Absorbance, and therefore cell number, decreased with increasing treatment concentration (two-way ANOVA
+> with plate as a blocking factor: F(`r df1`, `r df2`) = `r f_conc`, p < 0.001). Concentrations of 20 and 40
+> reduced absorbance compared with the untreated control (Tukey HSD, both p < 0.001), with mean absorbance
+> at 40 just `r pct_40`% of the control. A concentration of 10 did not differ significantly from the
+> control (p = `r p_10`).
+
+Include the box plot as a figure, with a caption that says what the boxes and whiskers show and how many
+wells there were per group.
+
+# Going further
+
+* **Dose–response.** Concentration is really a number, so you could also model absorbance as a straight-line
+  function of concentration with `lm(absorbance ~ concentration + plate, data = d)`. The slope tells you how
+  much absorbance falls for each unit of concentration. See the
+  [correlation and regression tutorial](https://aru-life-sciences.github.io/bioinformatics/R/statistics/5_correlation_regression/htmls/correlation_regression.html).
+* **Edge effects.** Wells around the edge of a plate dry out faster. You could create a new column saying
+  whether each well is on the edge (rows A and H, columns 1 and 12) and add it to the model.
+
+# Appendix: how the example data were made
+
+```{r make-dummy-data, eval=FALSE}
+# (For lecturers) how the plate_2 dummy values were generated. This chunk is
+# not run when the document is knitted: running it would overwrite the data
+# file with new random values every time.
 dummy <- function(x, mean, sd) {
-  
+
   add <- rnorm(1, mean/9, sd/5)
   out <- x + add
   return(out)
-  
+
 }
 
 new_values <- na.omit(mapply(FUN=dummy, x=d$absorbance, mean=mean(d$absorbance, na.rm=TRUE), sd=sd(d$absorbance, na.rm=TRUE)))

@@ -1,1 +1,19 @@
+# macOS
 .DS_Store
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+*.knit.md
+*.utf8.md
+
+# Temporary copies made by R/render_site.R
+.site_*.Rmd
+
+# Local learnr / knitr output next to the source .Rmd. The website uses the
+# pages in each module's htmls/ folder instead (built by R/render_site.R).
+R/programming/*/*.html
+R/programming/*/*_files/
+R/statistics/*/*.html
+R/statistics/*/*_files/

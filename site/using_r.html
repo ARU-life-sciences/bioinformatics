@@ -1,151 +1,191 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-GB">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
-  <title>ARU Bioinformatics</title>
+  <link rel="stylesheet" href="css/site.css">
+  <title>Using R · ARU Bioinformatics</title>
 </head>
 
 <body>
   <header>
     <nav>
       <a href="../index.html">Home</a>
-      <a href="../site/news.html">News</a>
-      <a href="https://github.com/ARU-life-sciences/bioinformatics"><svg class="icon" viewBox="0 0 32 32" width=20
-          height=20>
-          <path
-            d="M16 0.395c-8.836 0-16 7.163-16 16 0 7.069 4.585 13.067 10.942 15.182 0.8 0.148 1.094-0.347 1.094-0.77 0-0.381-0.015-1.642-0.022-2.979-4.452 0.968-5.391-1.888-5.391-1.888-0.728-1.849-1.776-2.341-1.776-2.341-1.452-0.993 0.11-0.973 0.11-0.973 1.606 0.113 2.452 1.649 2.452 1.649 1.427 2.446 3.743 1.739 4.656 1.33 0.143-1.034 0.558-1.74 1.016-2.14-3.554-0.404-7.29-1.777-7.29-7.907 0-1.747 0.625-3.174 1.649-4.295-0.166-0.403-0.714-2.030 0.155-4.234 0 0 1.344-0.43 4.401 1.64 1.276-0.355 2.645-0.532 4.005-0.539 1.359 0.006 2.729 0.184 4.008 0.539 3.054-2.070 4.395-1.64 4.395-1.64 0.871 2.204 0.323 3.831 0.157 4.234 1.026 1.12 1.647 2.548 1.647 4.295 0 6.145-3.743 7.498-7.306 7.895 0.574 0.497 1.085 1.47 1.085 2.963 0 2.141-0.019 3.864-0.019 4.391 0 0.426 0.288 0.925 1.099 0.768 6.354-2.118 10.933-8.113 10.933-15.18 0-8.837-7.164-16-16-16z">
-          </path>
-        </svg> GitHub</a>
-
+      <a href="getting_started.html">Get started</a>
+      <a href="general.html">Terminal</a>
+      <a href="using_r.html" class="current">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html">Bioinformatics</a>
+      <a href="git.html">Git</a>
+      <a href="howto.html">How do I…?</a>
+      <a href="glossary.html">Glossary</a>
     </nav>
     <h1>Using R</h1>
+    <p class="subtitle">An interactive introduction to programming in R</p>
   </header>
 
   <main>
-    <p>R is a very popular programming language, especially amongst data scientists and academics. It's widely used in
-      industry. Built largely for statistical programming in the late 1990's and early 2000's, R has expanded in
-      functionality to almost all realms of programming - from mathematical computing to building websites. Here we
-      present a short format introduction to R. We introduce background data types but quickly get in to reading in and
-      manipulating data. If this is your first time here, start at the top and make your way to the bottom.</p>
+    <p class="lead">R is the most widely used programming language in the biological sciences. It's built for
+      handling tables of data, doing statistics and making beautiful plots. This course starts from zero and
+      ends with you carrying out a complete data analysis on your own.</p>
 
-    <h2>Contents:</h2>
+    <p>We teach <strong>base R</strong> first, meaning R without add-on packages, so that you understand how R
+      really works. Then we move on to <strong>ggplot2</strong> for publication-quality plots. Work through the
+      modules in order: each one builds on the last.</p>
 
+    <div class="callout">
+      <span class="callout-title">Two ways to use each tutorial</span>
+      <p><strong>Interactive (recommended):</strong> download the <code>.Rmd</code> file and click <em>Run Document</em> in
+        RStudio. You get live code boxes, hints, solutions and quizzes with instant feedback.
+        <a href="getting_started.html#run-tutorials">How to set this up</a>.</p>
+      <p><strong>Read online:</strong> every tutorial also has a read-only web version. It's useful for revision or
+        for reading on your phone, but you can't run the code in it.</p>
+    </div>
+
+    <h2 id="modules">Modules</h2>
+    <div class="cards">
+
+      <div class="card">
+        <span class="step">Module 0 · Start here</span>
+        <h3>Introduction to R and RStudio</h3>
+        <p>What R and RStudio are, a tour of the RStudio panes, your first lines of code, and how the interactive
+          tutorials work. A plain R script that you run line by line.</p>
+        <p class="badges"><span class="badge">15–20 min</span><span class="badge">.R script</span></p>
+        <div class="actions">
+          <a class="button" href="../R/programming/0_introduction/introduction.R" download>Download script</a>
+          <a class="button secondary"
+            href="https://github.com/ARU-life-sciences/bioinformatics/blob/main/R/programming/0_introduction/introduction.R">View
+            online</a>
+        </div>
+      </div>
+
+      <div class="card" id="variables">
+        <span class="step">Module 1</span>
+        <h3>Variables, data types and classes</h3>
+        <p>The building blocks: storing values in variables, then numbers, text, logicals, vectors, lists, factors,
+          matrices and data frames.</p>
+        <p class="badges"><span class="badge">45–60 min</span><span class="badge">Interactive</span></p>
+        <ul>
+          <li><a href="../R/programming/1_variables_datatypes_classes/htmls/variables.html">Variables</a>
+            · <a href="../R/programming/1_variables_datatypes_classes/variables.Rmd" download>.Rmd</a></li>
+          <li><a href="../R/programming/1_variables_datatypes_classes/htmls/data_types.html">Data types</a>
+            · <a href="../R/programming/1_variables_datatypes_classes/data_types.Rmd" download>.Rmd</a></li>
+          <li><a href="../R/programming/1_variables_datatypes_classes/htmls/classes.html">Classes</a>
+            · <a href="../R/programming/1_variables_datatypes_classes/classes.Rmd" download>.Rmd</a>
+            <span class="muted">(advanced, so come back to it later)</span></li>
+        </ul>
+      </div>
+
+      <div class="card" id="dataframes">
+        <span class="step">Module 2</span>
+        <h3>Working with data frames</h3>
+        <p>Data frames are how R stores a spreadsheet-like table. Read in a CSV file, explore it, filter and sort
+          rows, pick columns, and save your results.</p>
+        <p class="badges"><span class="badge">60–75 min</span><span class="badge">Interactive</span></p>
+        <ul>
+          <li><a href="../R/programming/2_working_with_dataframes/htmls/reading_and_viewing.html">Reading and
+              viewing</a> · <a href="../R/programming/2_working_with_dataframes/reading_and_viewing.Rmd" download>.Rmd</a>
+          </li>
+          <li><a href="../R/programming/2_working_with_dataframes/htmls/indexing.html">Indexing, filtering and
+              sorting</a> · <a href="../R/programming/2_working_with_dataframes/indexing.Rmd" download>.Rmd</a></li>
+          <li><a href="../R/programming/2_working_with_dataframes/htmls/writing.html">Writing data</a>
+            · <a href="../R/programming/2_working_with_dataframes/writing.Rmd" download>.Rmd</a></li>
+        </ul>
+      </div>
+
+      <div class="card" id="functional">
+        <span class="step">Module 3</span>
+        <h3>Functions</h3>
+        <p>Everything you do in R is a function call. Use functions well, write your own (including
+          <code>if</code>/<code>else</code>), and apply them across whole datasets with the <code>apply</code> family.</p>
+        <p class="badges"><span class="badge">60–75 min</span><span class="badge">Interactive</span></p>
+        <ul>
+          <li><a href="../R/programming/3_functional_programming/htmls/functions.html">Using functions</a>
+            · <a href="../R/programming/3_functional_programming/functions.Rmd" download>.Rmd</a></li>
+          <li><a href="../R/programming/3_functional_programming/htmls/writing_functions.html">Writing functions</a>
+            · <a href="../R/programming/3_functional_programming/writing_functions.Rmd" download>.Rmd</a></li>
+          <li><a href="../R/programming/3_functional_programming/htmls/functions_on_data.html">Functions on data
+              frames</a> · <a href="../R/programming/3_functional_programming/functions_on_data.Rmd" download>.Rmd</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" id="plotting">
+        <span class="step">Module 4</span>
+        <h3>Plotting</h3>
+        <p>Quick exploratory plots in base R (histograms, scatter plots, bar charts, box plots), then polished
+          figures with ggplot2: layers, aesthetics, facets and themes.</p>
+        <p class="badges"><span class="badge">60–75 min</span><span class="badge">Interactive</span></p>
+        <ul>
+          <li><a href="../R/programming/4_plotting/htmls/basic_plots.html">Basic plots (base R)</a>
+            · <a href="../R/programming/4_plotting/basic_plots.Rmd" download>.Rmd</a></li>
+          <li><a href="../R/programming/4_plotting/htmls/more_advanced_plots.html">Advanced plots (ggplot2)</a>
+            · <a href="../R/programming/4_plotting/more_advanced_plots.Rmd" download>.Rmd</a></li>
+        </ul>
+      </div>
+
+      <div class="card" id="errors">
+        <span class="step">Module 5</span>
+        <h3>Reading error messages</h3>
+        <p>The five errors you'll meet most often and what they mean. Also: the difference between errors,
+          warnings and messages, and a step-by-step routine for fixing broken code.</p>
+        <p class="badges"><span class="badge">20–30 min</span><span class="badge">Interactive</span></p>
+        <ul>
+          <li><a href="../R/programming/5_reading_errors/htmls/reading_errors.html">Reading error messages</a>
+            · <a href="../R/programming/5_reading_errors/reading_errors.Rmd" download>.Rmd</a></li>
+        </ul>
+      </div>
+
+      <div class="card" id="capstone">
+        <span class="step">Module 6 · Capstone</span>
+        <h3>Penguins of Palmer Station</h3>
+        <p>Put it all together in a complete analysis of real data: import, clean, summarise, filter, write a
+          function, plot and export.</p>
+        <p class="badges"><span class="badge">60–90 min</span><span class="badge">Interactive</span></p>
+        <ul>
+          <li><a href="../R/programming/6_capstone/htmls/capstone.html">Capstone project</a>
+            · <a href="../R/programming/6_capstone/capstone.Rmd" download>.Rmd</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p>Finished? Put your R skills to work in <a href="statistics_in_r.html">Statistics in R</a>.</p>
+
+    <h2 id="cheatsheets">Cheat sheets</h2>
+    <p>Print one out and keep it next to your keyboard.</p>
     <ul>
-      <li><a href="#variables">Variables, data types, and classes</a>
-        <ul>
-          <li>Variables</li>
-          <li>Data types</li>
-          <li>Classes</li>
-        </ul>
-      </li>
-      <li><a href="#dataframes">Working with data frames</a>
-        <ul>
-          <li>Reading and viewing</li>
-          <li>Indexing (incl filtering, sorting)</li>
-          <li>Writing</li>
-        </ul>
-      </li>
-
-      <li><a href="#functional">Functional programming</a>
-        <ul>
-          <li>Functions</li>
-          <li>Writing functions</li>
-          <li>Functions on data frames</li>
-        </ul>
-      </li>
-      <li><a href="#plotting">Plotting using base R</a>
-        <ul>
-          <li>Basic plotting</li>
-          <li>More advanced plotting</li>
-        </ul>
-      </li>
-      <li><a href="#cheatsheets">Cheat Sheets</a></li>
-      <li><a href="#other">Other useful web pages</a></li>
+      <li><a href="../R/programming/cheat_sheets/R_base-r-cheat-sheet.pdf">Base R cheat sheet</a>: the essentials,
+        clearly laid out. Start with this one.</li>
+      <li><a href="../R/programming/cheat_sheets/R_one-page-ref-card.pdf">One-page reference card</a>: commonly used
+        snippets on a single page.</li>
+      <li><a href="../R/programming/cheat_sheets/R_Reference_Card_Baggott.pdf">R reference card</a>: more detail on
+        base R syntax, including all the operators and the parameters for base <code>plot()</code>.</li>
+      <li><a href="../R/programming/cheat_sheets/R_rstudio-ide-cheat-sheet.pdf">RStudio cheat sheet</a>: what every
+        pane and button in RStudio does.</li>
+      <li><a href="../R/programming/cheat_sheets/R_ggplot2_cheat-sheet.pdf">ggplot2 cheat sheet</a>: the grammar of
+        graphics, one geom at a time.</li>
     </ul>
 
-
-    <div id="variables">
-      <h2>Variables, data types, and classes</h2>
-      <p>Variables are the building blocks of programs. Using assignment, we can assign values to arbitrary names, and
-        reference them elsewhere in our programs. We introduce how to do this, along with understanding the basic data
-        types in R. It is possible to define our own data types too using classes.</p>
-      <ul>
-        <li><a href="../R/programming/1_variables_datatypes_classes/htmls/variables.html">Variables</a></li>
-        <li><a href="../R/programming/1_variables_datatypes_classes/htmls/data_types.html">Data types</a></li>
-        <li><a href="../R/programming/1_variables_datatypes_classes/htmls/classes.html">Classes</a></li>
-      </ul>
-    </div>
-
-    <div id="dataframes">
-      <h2>Working on data frames</h2>
-      <p>Data frames are the key two dimensional data structure in R, useful for all kinds of analysis. We introduce key
-        concepts such as reading and writing data, as well as viewing and manipulating data frames.
-      <ul>
-        <li><a href="../R/programming/2_working_with_dataframes/htmls/reading_and_viewing.html">Reading and viewing</a>
-        </li>
-        <li><a href="../R/programming/2_working_with_dataframes/htmls/indexing.html">Indexing (incl filtering,
-            sorting)</a></li>
-        <li><a href="../R/programming/2_working_with_dataframes/htmls/writing.html">Writing</a></li>
-      </ul>
-    </div>
-
-    <div id="functional">
-      <h2>Functional programming</h2>
-      <p>If you use R, you are using functions constantly. We show you how to use functions effectively, how to create
-        functions, and how to apply them specifically on data frames. This builds on the indexing we use in the data
-        frames section.</p>
-      <ul>
-        <li><a href="../R/programming/3_functional_programming/htmls/functions.html">Functions</a></li>
-        <li><a href="../R/programming/3_functional_programming/htmls/writing_functions.html">Writing functions</a></li>
-        <li><a href="../R/programming/3_functional_programming/htmls/functions_on_data.html">Functions on data
-            frames</a></li>
-      </ul>
-
-    </div>
-
-    <div id="plotting">
-      <h2>Plotting</h2>
-      <p>R is not only good for data manipulation, but also visualisation. This part of the tutorial will get you
-        plotting your data in no time.</p>
-      <ul>
-        <li><a href="../R/programming/4_plotting/htmls/basic_plots.html">Basic plotting</a></li>
-        <li><a href="../R/programming/4_plotting/htmls/more_advanced_plots.html">More advanced plotting</a></li>
-      </ul>
-    </div>
-
-    <div id="cheatsheets">
-      <h2>Cheat Sheets</h2>
-      <p>Some useful cheat sheets for various topics we have covered.</p>
-
-      <ul>
-        <li>The <a href="../R/programming/cheat_sheets/R_Reference_Card_Baggott.pdf">R reference card</a> has lots of
-          information on base R syntax and functions. Of special interest might be
-          the operators (logical and otherwise), as well as all the plot parameters in base `plot`</li>
-        <li>The <a href="../R/programming/cheat_sheets/R_base-r-cheat-sheet.pdf">R base cheat sheet</a> has much similar
-          information to the above but is perhaps simpler.</li>
-        <li>The <a href="../R/programming/cheat_sheets/R_one-page-ref-card.pdf">one page reference card</a> is a single
-          page of commonly used and useful R snippets.</li>
-        <li>If you use RStudio, which most people do now, then the <a
-            href="../R/programming/cheat_sheets/R_rstudio-ide-cheat-sheet.pdf">RStudio cheat sheet</a> is an excellent
-          resource. It tells you what all the panels and buttons do.</li>
-        <li>Using ggplot is a main-stay for many R programmers, but the syntax is slightly unintuitive, and the grammar
-          of graphics can be tricky to remember. Use the <a
-            href="../R/programming/cheat_sheets/R_ggplot2_cheat-sheet.pdf">ggplot2 cheat sheet</a> to refresh your
-          memory.</li>
-    </div>
-
-    <div id="other">
-      <h2>Other useful resources</h2>
-      <p>In progress...</p>
-    </div>
-
+    <h2 id="other">Going further</h2>
+    <p>These free online books and courses are excellent next steps:</p>
+    <ul>
+      <li><a href="https://r4ds.hadley.nz/">R for Data Science (2nd edition)</a>: the standard introduction to the
+        tidyverse (dplyr, tidyr, ggplot2).</li>
+      <li><a href="https://rstudio-education.github.io/hopr/">Hands-On Programming with R</a>: a gentle book on how
+        R works, built around small projects.</li>
+      <li><a href="https://swirlstats.com/">swirl</a>: learn R interactively inside the R console.</li>
+      <li><a href="https://posit.co/resources/cheatsheets/">Posit cheat sheets</a>: cheat sheets for many more
+        packages.</li>
+      <li><a href="https://www.bioconductor.org/">Bioconductor</a>: R packages for genomics, for when you're ready.</li>
+    </ul>
   </main>
 
   <footer>
-    <p>Presented by Max Carter-Brown & Jason Hodgson</p>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
   </footer>
 </body>
 

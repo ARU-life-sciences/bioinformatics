@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>Topics in bioinformatics · ARU Bioinformatics</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="getting_started.html">Get started</a>
+      <a href="general.html">Terminal</a>
+      <a href="using_r.html">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html" class="current">Bioinformatics</a>
+      <a href="git.html">Git</a>
+      <a href="howto.html">How do I…?</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+    <h1>Topics in bioinformatics</h1>
+    <p class="subtitle">Everyday analyses with real biological data, using web tools and the command line</p>
+  </header>
+
+  <main>
+    <p class="lead">Bioinformatics means using computers to answer biological questions. These tutorials take a
+      practical, opinionated route through the analyses you're most likely to meet in a lab or a final-year
+      project, based on the research experience of ARU staff.</p>
+
+    <h2 id="workflow">The big picture</h2>
+    <p>Many projects follow a similar path from sample to result. Each step reads one standard file format and
+      writes another. Once you know the formats, the tools are much easier to understand.</p>
+    <ol class="flow">
+      <li><strong>Sequence</strong>DNA becomes millions of short reads<br><code>FASTQ</code></li>
+      <li><strong>Quality control</strong>Are the reads any good?<br><code>FASTQ</code></li>
+      <li><strong>Align</strong>Find where each read came from in a reference genome<br><code>SAM/BAM</code></li>
+      <li><strong>Call variants</strong>Where does the sample differ from the reference?<br><code>VCF</code></li>
+      <li><strong>Interpret</strong>Which genes are affected, and what do they do?<br><code>GFF/BED</code>, BLAST</li>
+    </ol>
+
+    <div class="callout">
+      <span class="callout-title">What you need first</span>
+      <p>The web-based tutorials (BLAST, and alignment and phylogenetics) only need a web browser. The command-line
+        tutorials assume you've done the <a href="general.html">terminal tutorials</a>, especially
+        <em>redirection and pipes</em>, <em>working with FASTA files</em> and <em>writing scripts</em>.</p>
+    </div>
+
+    <h2 id="tutorials">Tutorials</h2>
+    <div class="cards">
+      <div class="card" id="file_formats">
+        <div class="card-meta"><span class="step">Topic 1</span> <span class="badge new">New</span></div>
+        <h3><a href="../fundamentals/file_formats/pdf/file_formats.pdf">Biological file formats</a></h3>
+        <p>FASTA, FASTQ, SAM/BAM, VCF, GFF3 and BED: what each one stores, where it fits in a workflow, and how to
+          question it with <code>grep</code>, <code>cut</code> and <code>awk</code>. The example files all describe one
+          SARS-CoV-2 sample, so you can follow Omicron mutations from raw reads to the gene they change.</p>
+        <p class="badges"><span class="badge">About 2 hours</span><span class="badge">Command line</span></p>
+        <div class="actions"><a class="button" href="../fundamentals/file_formats/pdf/file_formats.pdf">Open PDF</a></div>
+      </div>
+
+      <div class="card" id="blast">
+        <span class="step">Topic 2</span>
+        <h3><a href="../fundamentals/blast/pdf/blast.pdf">Searching databases with BLAST</a></h3>
+        <p>Use BLAST at EMBL-EBI to find proteins similar to two bacteriophage proteins. Learn to read the results
+          (scores, E-values and alignments) and see how the choice of substitution matrix changes them.</p>
+        <p class="badges"><span class="badge">Web browser</span></p>
+        <div class="actions"><a class="button" href="../fundamentals/blast/pdf/blast.pdf">Open PDF</a></div>
+      </div>
+
+      <div class="card" id="msa">
+        <div class="card-meta"><span class="step">Topic 3</span> <span class="badge new">New</span></div>
+        <h3><a href="../fundamentals/msa_phylogeny/pdf/msa_phylogeny.pdf">Sequence alignment and phylogenetic trees</a></h3>
+        <p>Download beta-globin from nine vertebrates with <code>curl</code> and align them with Clustal Omega. Find the
+          residues evolution never changes, then build a tree and ask why it doesn't quite match the species tree.</p>
+        <p class="badges"><span class="badge">About 1.5 hours</span><span class="badge">Web browser</span></p>
+        <div class="actions"><a class="button" href="../fundamentals/msa_phylogeny/pdf/msa_phylogeny.pdf">Open PDF</a></div>
+      </div>
+
+      <!-- The genome assembly practical is marked as an assessed practical, so it is
+           not linked here yet. To publish it, uncomment this card.
+      <div class="card" id="assembly">
+        <span class="step">Topic</span>
+        <h3><a href="../fundamentals/assembly/pdf/assembly.pdf">Assembling a genome</a></h3>
+        <p>Assemble the mitochondrial genome of the parasitic nematode <em>Brugia malayi</em> from Sanger reads using
+          CAP3, then examine the contigs and assembly statistics.</p>
+        <p class="badges"><span class="badge">Web browser</span></p>
+        <div class="actions"><a class="button" href="../fundamentals/assembly/pdf/assembly.pdf">Open PDF</a></div>
+      </div>
+      -->
+
+      <div class="card" id="reads_to_variants">
+        <div class="card-meta"><span class="step">Topic 4 · Capstone</span> <span class="badge new">New</span></div>
+        <h3><a href="../fundamentals/reads_to_variants/pdf/reads_to_variants.pdf">From reads to variants: your first
+            pipeline</a></h3>
+        <p>Install real bioinformatics tools with conda. Then take sequencing reads from a SARS-CoV-2 "sample"
+          through QC (fastp), mapping (bwa), variant calling (bcftools) and IGV. Check your calls against the known
+          answer, including D614G and N501Y. Finally, wrap it all in a script and find out how much sequencing you
+          really need.</p>
+        <p class="badges"><span class="badge">About 3 hours</span><span class="badge">Command line</span><span
+            class="badge">conda</span></p>
+        <div class="actions"><a class="button"
+            href="../fundamentals/reads_to_variants/pdf/reads_to_variants.pdf">Open PDF</a></div>
+      </div>
+    </div>
+
+    <h2 id="resources">Databases and tools you should know</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Resource</th>
+          <th>What it's for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://www.ncbi.nlm.nih.gov/">NCBI</a></td>
+          <td>The US hub: GenBank sequences, PubMed, genomes, and the original BLAST.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.ebi.ac.uk/ena/browser/home">ENA</a></td>
+          <td>The European Nucleotide Archive: raw sequencing reads, assemblies and annotated sequences.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.uniprot.org/">UniProt</a></td>
+          <td>Protein sequences and what is known about each protein's function.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.ensembl.org/">Ensembl</a></td>
+          <td>Annotated genomes of vertebrates and model organisms, with a genome browser.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.rcsb.org/">PDB</a></td>
+          <td>Experimentally determined 3D protein structures. See also
+            <a href="https://alphafold.ebi.ac.uk/">AlphaFold DB</a> for predicted ones.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.ebi.ac.uk/jdispatcher/">EMBL-EBI Job Dispatcher</a></td>
+          <td>Free web versions of BLAST, Clustal Omega, MUSCLE and many more tools.</td>
+        </tr>
+        <tr>
+          <td><a href="https://igv.org/app/">IGV</a></td>
+          <td>A genome viewer: look at your read alignments and variants.</td>
+        </tr>
+        <tr>
+          <td><a href="https://bioconda.github.io/">Bioconda</a></td>
+          <td>Install thousands of command-line bioinformatics tools with conda.</td>
+        </tr>
+        <tr>
+          <td><a href="https://usegalaxy.eu/">Galaxy</a></td>
+          <td>Run bioinformatics tools through a web interface, without the command line.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="further">Going further</h2>
+    <ul>
+      <li><a href="https://training.galaxyproject.org/">Galaxy Training Network</a>: hundreds of free, hands-on
+        tutorials, from genome assembly to RNA-seq.</li>
+      <li><a href="https://www.ebi.ac.uk/training/">EMBL-EBI Training</a>: free online courses on databases and
+        tools.</li>
+      <li><a href="https://rosalind.info/">Rosalind</a>: learn bioinformatics by solving programming problems.</li>
+      <li><a href="https://www.bioconductor.org/">Bioconductor</a>: R packages for genomic data, which combine the
+        skills from Using R with this section.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
+  </footer>
+</body>
+
+</html>

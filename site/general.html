@@ -1,84 +1,234 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-GB">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
-  <title>ARU Bioinformatics</title>
+  <link rel="stylesheet" href="css/site.css">
+  <title>Using the terminal · ARU Bioinformatics</title>
 </head>
 
 <body>
   <header>
     <nav>
       <a href="../index.html">Home</a>
-      <a href="../site/news.html">News</a>
-      <a href="https://github.com/ARU-life-sciences/bioinformatics"><svg class="icon" viewBox="0 0 32 32" width=20
-          height=20>
-          <path
-            d="M16 0.395c-8.836 0-16 7.163-16 16 0 7.069 4.585 13.067 10.942 15.182 0.8 0.148 1.094-0.347 1.094-0.77 0-0.381-0.015-1.642-0.022-2.979-4.452 0.968-5.391-1.888-5.391-1.888-0.728-1.849-1.776-2.341-1.776-2.341-1.452-0.993 0.11-0.973 0.11-0.973 1.606 0.113 2.452 1.649 2.452 1.649 1.427 2.446 3.743 1.739 4.656 1.33 0.143-1.034 0.558-1.74 1.016-2.14-3.554-0.404-7.29-1.777-7.29-7.907 0-1.747 0.625-3.174 1.649-4.295-0.166-0.403-0.714-2.030 0.155-4.234 0 0 1.344-0.43 4.401 1.64 1.276-0.355 2.645-0.532 4.005-0.539 1.359 0.006 2.729 0.184 4.008 0.539 3.054-2.070 4.395-1.64 4.395-1.64 0.871 2.204 0.323 3.831 0.157 4.234 1.026 1.12 1.647 2.548 1.647 4.295 0 6.145-3.743 7.498-7.306 7.895 0.574 0.497 1.085 1.47 1.085 2.963 0 2.141-0.019 3.864-0.019 4.391 0 0.426 0.288 0.925 1.099 0.768 6.354-2.118 10.933-8.113 10.933-15.18 0-8.837-7.164-16-16-16z">
-          </path>
-        </svg> GitHub</a>
-
+      <a href="getting_started.html">Get started</a>
+      <a href="general.html" class="current">Terminal</a>
+      <a href="using_r.html">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html">Bioinformatics</a>
+      <a href="git.html">Git</a>
+      <a href="howto.html">How do I…?</a>
+      <a href="glossary.html">Glossary</a>
     </nav>
     <h1>Using the terminal</h1>
+    <p class="subtitle">From your first <code>ls</code> to your first script</p>
   </header>
 
   <main>
-    <p>In this series of tutorials you will go over how to install and use the terminal and come across all of the main
-      commands used to manipulate files and file systems. At the end, you should have a pretty good idea of how to get
-      around on the terminal, and even write simple scripts to automate tasks.</p>
-    <h2>Contents:</h2>
+    <p class="lead">Almost all bioinformatics software runs from the <strong>command line</strong>. The data files
+      are often too big to open in anything else. These ten short tutorials take you from opening a terminal for
+      the first time to writing scripts that process a whole folder of sequence files.</p>
 
+    <p>Each tutorial is a PDF worksheet. Keep it open next to your terminal and <strong>type the commands
+        yourself</strong> rather than copying and pasting. That's how they stick. Each one ends with questions to
+      check your understanding.</p>
+
+    <div class="callout">
+      <span class="callout-title">Before you start</span>
+      <p>You need a terminal: on a Mac it's built in, on Windows use WSL/Ubuntu. See
+        <a href="getting_started.html#terminal">Get started</a>. Keep the <a href="shell_cheatsheet.html">terminal
+          cheat sheet</a> open as a quick reference.</p>
+    </div>
+
+    <h2 id="part1">Part 1: Finding your way around</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="step">Tutorial 1</span>
+        <h3><a href="../general/the_basics/pdf/the_basics.pdf">The basics</a></h3>
+        <p>Open a terminal on Mac, Windows (WSL) or a Chromebook. Find out where you are with <code>pwd</code>,
+          look around with <code>ls</code>, move with <code>cd</code>, and save typing with tab completion.</p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>open a terminal on your computer</li>
+            <li>understand and navigate the file system</li>
+            <li>use absolute and relative file paths</li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/the_basics/pdf/the_basics.pdf">Open PDF</a></div>
+      </div>
+      <div class="card">
+        <span class="step">Tutorial 2</span>
+        <h3><a href="../general/help/pdf/help.pdf">Getting help</a></h3>
+        <p>Nobody remembers every option of every command. Learn to read manual pages with <code>man</code> and quick
+          summaries with <code>--help</code>.</p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>read a <code>man</code> page: synopsis, description and examples</li>
+            <li>use <code>-h</code>/<code>--help</code> for a quick reminder</li>
+            <li>tell flags, options and arguments apart</li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/help/pdf/help.pdf">Open PDF</a></div>
+      </div>
+      <div class="card">
+        <span class="step">Tutorial 3</span>
+        <h3><a href="../general/filesystem/pdf/filesystem.pdf">The file system</a></h3>
+        <p>Build, rearrange and tidy up your own folders using only the keyboard.</p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>create folders and files with <code>mkdir</code> and <code>touch</code></li>
+            <li>copy, move and rename with <code>cp</code> and <code>mv</code></li>
+            <li>delete safely with <code>rm</code></li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/filesystem/pdf/filesystem.pdf">Open PDF</a></div>
+      </div>
+      <div class="card">
+        <span class="step">Tutorial 4</span>
+        <h3><a href="../general/viewing/pdf/viewing.pdf">Viewing files</a></h3>
+        <p>Peek inside files that are far too big to open in a normal program, and edit text files in the
+          terminal.</p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>view files with <code>cat</code>, <code>less</code>, <code>head</code> and <code>tail</code></li>
+            <li>edit a file with a terminal text editor such as <code>nano</code></li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/viewing/pdf/viewing.pdf">Open PDF</a></div>
+      </div>
+    </div>
+
+    <h2 id="part2">Part 2: Working with data</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="step">Tutorial 5</span>
+        <h3><a href="../general/redirection/pdf/redirection.pdf">Redirection and pipes</a></h3>
+        <p>The idea that makes the terminal powerful: send one command's output into another with <code>|</code>, or
+          into a file with <code>&gt;</code> and <code>&gt;&gt;</code>.</p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>tell standard input, output and error apart</li>
+            <li>chain commands together with pipes</li>
+            <li>redirect output into files</li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/redirection/pdf/redirection.pdf">Open PDF</a></div>
+      </div>
+      <div class="card">
+        <span class="step">Tutorial 6</span>
+        <h3><a href="../general/file_manipulation/pdf/file_manipulation.pdf">Working with FASTA files</a></h3>
+        <p>Your first bioinformatics on the command line: count, extract and summarise DNA sequences in FASTA files.</p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>recognise the FASTA format</li>
+            <li>use <code>grep</code>, <code>wc</code>, <code>sort</code> and <code>uniq</code> on sequence data</li>
+            <li>count sequences, bases and repeated sequences</li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/file_manipulation/pdf/file_manipulation.pdf">Open PDF</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-meta"><span class="step">Tutorial 7</span> <span class="badge new">New</span></div>
+        <h3><a href="../general/fetch/pdf/fetch.pdf">Downloading and unpacking data</a></h3>
+        <p>Real biological data lives in online databases. Download real sequences from UniProt, ENA and NCBI with
+          <code>curl</code>, then unpack, inspect and verify them with <code>gzip</code>, <code>tar</code>, <code>zip</code>
+          and checksums.</p>
+        <p class="badges"><span class="badge">About 60 min</span></p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>download files with <code>curl</code> (<code>-o</code>, <code>-O</code>, <code>-L</code>, <code>-f</code>)</li>
+            <li>fetch haemoglobin, the SARS-CoV-2 genome and the <em>E. coli</em> genome from public databases</li>
+            <li>compress and decompress with <code>gzip</code>, <code>tar</code> and <code>zip</code></li>
+            <li>check a download against its published checksum</li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/fetch/pdf/fetch.pdf">Open PDF</a></div>
+      </div>
+    </div>
+
+    <h2 id="part3">Part 3: Becoming a power user</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-meta"><span class="step">Tutorial 8</span> <span class="badge new">New</span></div>
+        <h3><a href="../general/permissions/pdf/permissions.pdf">Permissions</a></h3>
+        <p>Find out what <code>-rwxr-xr--</code> means, fix <em>Permission denied</em> errors, and make a script
+          you can run with <code>./</code>.</p>
+        <p class="badges"><span class="badge">About 45 min</span></p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>read permission strings in <code>ls -l</code> output</li>
+            <li>change them with <code>chmod</code>, using letters (<code>u+x</code>) or numbers (<code>755</code>)</li>
+            <li>work out why <em>Permission denied</em> happens</li>
+            <li>run scripts with <code>./</code>, write a shebang line, and use <code>sudo</code> carefully</li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/permissions/pdf/permissions.pdf">Open PDF</a></div>
+      </div>
+      <div class="card">
+        <div class="card-meta"><span class="step">Tutorial 9</span> <span class="badge new">New</span></div>
+        <h3><a href="../general/shell/pdf/shell.pdf">The shell environment</a></h3>
+        <p>Make the terminal your own. Learn about environment variables, how <code>$PATH</code> finds programs,
+          aliases, your <code>.zshrc</code>/<code>.bashrc</code>, and keyboard shortcuts that save hours.</p>
+        <p class="badges"><span class="badge">About 45 min</span></p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>explain what a shell is, and how bash and zsh differ</li>
+            <li>use and set environment variables with <code>export</code></li>
+            <li>understand how <code>$PATH</code> finds programs, and fix <em>command not found</em></li>
+            <li>make aliases and settings permanent in <code>~/.zshrc</code> or <code>~/.bashrc</code></li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/shell/pdf/shell.pdf">Open PDF</a></div>
+      </div>
+      <div class="card">
+        <div class="card-meta"><span class="step">Tutorial 10</span> <span class="badge new">New</span></div>
+        <h3><a href="../general/scripting/pdf/scripting.pdf">Writing scripts</a></h3>
+        <p>Turn commands into reusable, reproducible scripts. Learn variables, quoting, loops, arguments and
+          <code>if</code> tests, then build a script that summarises a whole folder of FASTA files into a CSV table.</p>
+        <p class="badges"><span class="badge">75–90 min</span></p>
+        <details>
+          <summary>You will learn to…</summary>
+          <ul>
+            <li>write, comment and run a bash script</li>
+            <li>use variables, quoting and <code>$(...)</code></li>
+            <li>loop over files with <code>for</code>, and test conditions with <code>if</code></li>
+            <li>take arguments (<code>$1</code>) and stop on errors with <code>set -euo pipefail</code></li>
+          </ul>
+        </details>
+        <div class="actions"><a class="button" href="../general/scripting/pdf/scripting.pdf">Open PDF</a></div>
+      </div>
+    </div>
+
+    <h2 id="next">Where next?</h2>
+    <p>Finished all ten? You know enough to start doing real bioinformatics. Head to
+      <a href="bioinformatics.html">Topics in bioinformatics</a> and try the
+      <a href="../fundamentals/file_formats/pdf/file_formats.pdf">file formats</a> tutorial, then the
+      <a href="../fundamentals/reads_to_variants/pdf/reads_to_variants.pdf">reads-to-variants pipeline</a>.
+      To go further, these free resources are excellent:</p>
     <ul>
-      <li><a href="#thebasics">The basics</a></li>
-      <li><a href="#filesystem">The file system</a></li>
-      <li><a href="#viewing">Viewing files</a></li>
-      <li><a href="#help">Getting help</a></li>
+      <li><a href="https://swcarpentry.github.io/shell-novice/">Software Carpentry: The Unix Shell</a>, a thorough,
+        beginner-friendly lesson.</li>
+      <li><a href="https://explainshell.com/">explainshell.com</a>: paste in any command and it explains each part.</li>
+      <li><a href="https://rosalind.info/">Rosalind</a>: bioinformatics puzzles to practise on.</li>
     </ul>
-
-    <div id="thebasics">
-      <h2>The basics</h2>
-      <p>Doing bioinformatics effectively requires basic to intermediate knowledge of the terminal, and your shell
-        environment. Here, we will walk through opening or installing a terminal. Once we've done that, we will explore
-        our new environment using two commands to list directories, and to change directories.</p>
-
-      <p class="notice" style="text-align: center;"><a href="../general/the_basics/pdf/the_basics.pdf">Tutorial</a></p>
-    </div>
-
-    <div id="filesystem">
-      <h2>The file system</h2>
-      <p>Understanding the file system is not a bioinformatics problem per-se, but it's necessary to be able to
-        manipulate your file system. In this tutorial we go over creating, modifying, and destroying file systems.
-      </p>
-
-      <p class="notice" style="text-align: center;"><a href="../general/filesystem/pdf/filesystem.pdf">Tutorial</a></p>
-    </div>
-
-    <div id="viewing">
-      <h2>Viewing files</h2>
-      <p>When you are working on the terminal, it is very useful to view files. We don't have a nice graphical interface
-        to click on files, so we use a command line tool to view files. In this tutorial we go over the basics of
-        viewing files on the terminal.
-      </p>
-
-      <p class="notice" style="text-align: center;"><a href="../general/viewing/pdf/viewing.pdf">Tutorial</a></p>
-    </div>
-
-    <div id="help">
-      <h2>Getting help</h2>
-      <p>There are so many tools and different software programs, that it is impossible to remember how to use each
-        tool. It is important to know how to get help when you need it. In this tutorial we will go over how to get help
-        on the terminal.
-      </p>
-
-      <p class="notice" style="text-align: center;"><a href="../general/help/pdf/help.pdf">Tutorial</a></p>
-    </div>
-
   </main>
 
   <footer>
-    <p>Presented by Max Carter-Brown & Jason Hodgson</p>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
   </footer>
 </body>
 

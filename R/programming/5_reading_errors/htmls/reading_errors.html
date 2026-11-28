@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Reading Error Messages</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+<style type="text/css">:root{--sans-font:-apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Nimbus Sans L", Roboto, "Noto Sans", "Segoe UI", Arial, Helvetica, "Helvetica Neue", sans-serif;--serif-font:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;--mono-font:Consolas, Menlo, Monaco, "Andale Mono", "Ubuntu Mono", monospace;--standard-border-radius:5px;--border-width:1px;--bg:#fff;--accent-bg:#f5f7ff;--text:#212121;--text-light:#585858;--border:#898ea4;--accent:#0d47a1;--accent-hover:#1266e2;--accent-text:var(--bg);--code:#d81b60;--preformatted:#444;--marked:#fd3;--disabled:#efefef}@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#212121;--accent-bg:#2b2b2b;--text:#dcdcdc;--text-light:#ababab;--accent:#ffb300;--accent-hover:#ffe099;--accent-text:var(--bg);--code:#f06292;--preformatted:#ccc;--disabled:#111}img,video{opacity:.8}}*,:before,:after{box-sizing:border-box}textarea,select,input,progress{-webkit-appearance:none;-moz-appearance:none;appearance:none}html{font-family:var(--sans-font);scroll-behavior:smooth}body{color:var(--text);background-color:var(--bg);grid-template-columns:1fr min(45rem,90%) 1fr;margin:0;font-size:1.15rem;line-height:1.5;display:grid}body>*{grid-column:2}body>header{background-color:var(--accent-bg);border-bottom:var(--border-width) solid var(--border);text-align:center;grid-column:1/-1;padding:0 .5rem 2rem}body>header>:only-child{margin-block-start:2rem}body>header h1{max-width:1200px;margin:1rem auto}body>header p{max-width:40rem;margin:1rem auto}main{padding-top:1.5rem}body>footer{color:var(--text-light);text-align:center;border-top:var(--border-width) solid var(--border);margin-top:4rem;padding:2rem 1rem 1.5rem;font-size:.9rem}h1{font-size:3rem}h2{margin-top:3rem;font-size:2.6rem}h3{margin-top:3rem;font-size:2rem}h4{font-size:1.44rem}h5{font-size:1.15rem}h6{font-size:.96rem}p{margin:1.5rem 0}p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}h1,h2,h3{line-height:1.1}@media only screen and (width<=720px){h1{font-size:2.5rem}h2{font-size:2.1rem}h3{font-size:1.75rem}h4{font-size:1.25rem}}a,a:visited{color:var(--accent)}a:hover{text-decoration:none}button,.button,a.button,input[type=submit],input[type=reset],input[type=button]{border:var(--border-width) solid var(--accent);background-color:var(--accent);color:var(--accent-text);padding:.5em;line-height:normal;text-decoration:none}.button[aria-disabled=true],input:disabled,textarea:disabled,select:disabled,button[disabled]{cursor:not-allowed;background-color:var(--disabled);border-color:var(--disabled);color:var(--text-light)}input[type=range]{padding:0}abbr[title]{cursor:help;text-decoration-line:underline;text-decoration-style:dotted}button:enabled:hover,.button:not([aria-disabled=true]):hover,input[type=submit]:enabled:hover,input[type=reset]:enabled:hover,input[type=button]:enabled:hover{background-color:var(--accent-hover);border-color:var(--accent-hover);cursor:pointer}.button:focus-visible,button:focus-visible:where(:enabled),input:enabled:focus-visible:where([type=submit],[type=reset],[type=button]){outline:2px solid var(--accent);outline-offset:1px}header nav{padding:1rem 0 0;font-size:1rem;line-height:2}header nav ul,header nav ol{flex-flow:wrap;place-content:space-around center;align-items:center;margin:0;padding:0;list-style-type:none;display:flex}header nav ul li,header nav ol li{display:inline-block}header nav a,header nav a:visited{border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);color:var(--text);margin:0 .5rem 1rem;padding:.1rem 1rem;text-decoration:none;display:inline-block}header nav a:hover,header nav a.current,header nav a[aria-current=page],header nav a[aria-current=true]{background:var(--bg);border-color:var(--accent);color:var(--accent);cursor:pointer}@media only screen and (width<=720px){header nav a{border:none;padding:0;line-height:1;text-decoration:underline}header nav a.current{background:0 0}}aside,details,pre,progress{background-color:var(--accent-bg);border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);margin-bottom:1rem}aside{float:right;width:30%;margin-inline-start:15px;padding:0 15px;font-size:1rem}[dir=rtl] aside{float:left}@media only screen and (width<=720px){aside{float:none;width:100%;margin-inline-start:0}}article,fieldset,dialog{border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);margin-bottom:1rem;padding:1rem}article h2:first-child,section h2:first-child,article h3:first-child,section h3:first-child{margin-top:1rem}section{border-top:var(--border-width) solid var(--border);border-bottom:var(--border-width) solid var(--border);margin:3rem 0;padding:2rem 1rem}section+section,section:first-child{border-top:0;padding-top:0}section+section{margin-top:0}section:last-child{border-bottom:0;padding-bottom:0}details{padding:.7rem 1rem}summary{cursor:pointer;word-break:break-word;margin:-.7rem -1rem;padding:.7rem 1rem;font-weight:700}details[open]>summary+*{margin-top:0}details[open]>summary{margin-bottom:.5rem}details[open]>:last-child{margin-bottom:0}details h2:first-of-type{margin-top:0}table{border-collapse:collapse;margin:1.5rem 0}figure>table{width:max-content;margin:0}td,th{border:var(--border-width) solid var(--border);text-align:start;padding:.5rem}th{background-color:var(--accent-bg);font-weight:700}tr:nth-child(2n){background-color:var(--accent-bg)}table caption{margin-bottom:.5rem;font-weight:700}textarea,select,input,button,.button{font-size:inherit;border-radius:var(--standard-border-radius);box-shadow:none;max-width:100%;margin-bottom:.5rem;padding:.5em;font-family:inherit;display:inline-block}textarea,select,input{color:var(--text);background-color:var(--bg);border:var(--border-width) solid var(--border)}label{display:block}textarea:not([cols]){width:100%}select:not([multiple]){background-image:linear-gradient(45deg, transparent 49%, var(--text) 51%), linear-gradient(135deg, var(--text) 51%, transparent 49%);background-position:calc(100% - 15px),calc(100% - 10px);background-repeat:no-repeat;background-size:5px 5px,5px 5px;padding-inline-end:25px}[dir=rtl] select:not([multiple]){background-position:10px,15px}input[type=checkbox],input[type=radio]{vertical-align:middle;width:min-content;position:relative}input[type=checkbox]+label,input[type=radio]+label{display:inline-block}input[type=radio]{border-radius:100%}input[type=checkbox]:checked,input[type=radio]:checked{background-color:var(--accent)}input[type=checkbox]:checked:after{content:" ";border-right:solid var(--bg) .08em;border-bottom:solid var(--bg) .08em;background-color:#0000;border-radius:0;width:.2em;height:.4em;font-size:1.8em;position:absolute;top:.04em;left:.18em;transform:rotate(45deg)}input[type=radio]:checked:after{content:" ";background-color:var(--bg);border-radius:100%;width:.3em;height:.3em;font-size:1.8em;position:absolute;top:.125em;left:.125em}@media only screen and (width<=720px){textarea,select,input{width:100%}}input[type=color]{height:2.5rem;padding:.2rem}input[type=file]{border:0}hr{height:var(--border-width);background:var(--border);border:none;margin:1rem auto}mark{border-radius:var(--standard-border-radius);background-color:var(--marked);color:#000;padding:2px 5px}mark a{color:var(--accent)}img,video{border-radius:var(--standard-border-radius);max-width:100%;height:auto}figure{margin:0;display:block;overflow-x:auto}figure>img,figure>picture>img{margin-inline:auto;display:block}figcaption{text-align:center;color:var(--text-light);margin-block:1rem;font-size:.9rem;position:sticky;left:0}blockquote{border-inline-start:.35rem solid var(--accent);color:var(--text-light);margin-block:2rem;margin-inline:2rem 0;padding:.4rem .8rem;font-style:italic}cite{color:var(--text-light);font-size:.9rem;font-style:normal}dt{color:var(--text-light)}code,pre,pre span,kbd,samp{font-family:var(--mono-font);color:var(--code)}kbd{color:var(--preformatted);border:var(--border-width) solid var(--preformatted);border-bottom:3px solid var(--preformatted);border-radius:var(--standard-border-radius);padding:.1rem .4rem}pre{max-width:100%;color:var(--preformatted);padding:1rem 1.4rem;overflow:auto}pre code{color:var(--preformatted);background:0 0;margin:0;padding:0}progress{width:100%}progress:indeterminate{background-color:var(--accent-bg)}progress::-webkit-progress-bar{border-radius:var(--standard-border-radius);background-color:var(--accent-bg)}progress::-webkit-progress-value{border-radius:var(--standard-border-radius);background-color:var(--accent)}progress::-moz-progress-bar{border-radius:var(--standard-border-radius);background-color:var(--accent);transition-property:width;transition-duration:.3s}progress:indeterminate::-moz-progress-bar{background-color:var(--accent-bg)}dialog{background-color:var(--bg);max-width:40rem;margin:auto}dialog::backdrop{background-color:var(--bg);opacity:.8}dialog h2:first-of-type{margin-top:0}@media only screen and (width<=720px){dialog{max-width:calc(100vw - 2rem)}}sup,sub{vertical-align:baseline;position:relative}sup{top:-.4em}sub{top:.3em}.notice{background:var(--accent-bg);border:var(--border-width) solid var(--border);border-radius:var(--standard-border-radius);margin:2rem 0;padding:1.5rem}div.notice p:first-of-type{margin-top:0}div.notice p:last-of-type{margin-bottom:0}@media print{@page{margin:1cm}body{display:block}body>header{background-color:unset}body>header nav,body>footer{display:none}article{border:none;padding:0}a[href^=http]:after{content:" <" attr(href) ">"}abbr[title]:after{content:" (" attr(title) ")"}a{text-decoration:none}p{widows:3;orphans:3}hr{border-top:var(--border-width) solid var(--border)}mark{border:var(--border-width) solid var(--border)}figure{break-inside:avoid}pre code{white-space:pre-wrap}}</style>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">
+.aru-banner {
+background: var(--accent-bg);
+border-left: 6px solid #ffd100;
+padding: 0.8rem 1rem;
+margin: 1.5rem 0;
+border-radius: 4px;
+}
+.aru-banner p { margin: 0.4rem 0 0; }
+
+.title { margin-top: 1rem; }
+#TOC {
+background: var(--accent-bg);
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 0.5rem 1.2rem;
+}
+#TOC ul { margin: 0.2rem 0; }
+
+div.sourceCode, pre, pre code {
+background: #f6f8fa !important;
+color: #1f2328;
+}
+pre { border: 1px solid #d0d7de; border-radius: 6px; padding: 0.8rem 1rem; }
+pre code { padding: 0; border: 0; }
+.exercise-label { font-weight: bold; margin-top: 1.5rem; }
+.exercise-label::before { content: "\270E "; }
+details.hint, details.solution {
+margin: 0.4rem 0 1rem;
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 0.3rem 0.8rem;
+}
+details.solution { border-left: 5px solid #3c9a3c; }
+details.hint { border-left: 5px solid #ffd100; }
+details > summary { cursor: pointer; font-weight: bold; }
+.static-quiz {
+border: 1px solid var(--border);
+border-left: 6px solid var(--accent);
+border-radius: 6px;
+padding: 0.6rem 1.2rem;
+margin: 1.5rem 0;
+}
+.static-quiz-caption { font-weight: bold; font-size: 1.15rem; margin-bottom: 0.2rem; }
+.static-question { margin: 0.8rem 0 1.2rem; }
+.static-question-text { font-weight: 600; margin-bottom: 0.2rem; }
+.static-question details { margin: 0.4rem 0; }
+img { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+<div class="aru-banner">
+  <a href="https://aru-life-sciences.github.io/bioinformatics/index.html">ARU Bioinformatics</a> › <a href="https://aru-life-sciences.github.io/bioinformatics/site/using_r.html">Using R</a>
+  <p>This is the <strong>read-only</strong> version of an interactive tutorial. To run the exercises and quizzes, <a href="https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/programming/5_reading_errors/reading_errors.Rmd" download>download the .Rmd</a>, open it in RStudio and click <strong>Run Document</strong> (<a href="https://aru-life-sciences.github.io/bioinformatics/site/getting_started.html#run-tutorials">how?</a>).</p>
+</div>
+
+
+<h1 class="title toc-ignore">Reading Error Messages</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#why-errors-are-your-friends" id="toc-why-errors-are-your-friends">Why errors are your
+friends</a></li>
+<li><a href="#error-vs-warning-vs-message" id="toc-error-vs-warning-vs-message">Error vs Warning vs
+Message</a></li>
+<li><a href="#error-1-object-not-found" id="toc-error-1-object-not-found">Error 1: Object not found</a>
+<ul>
+<li><a href="#your-turn-fix-the-object-not-found-error" id="toc-your-turn-fix-the-object-not-found-error">Your turn: fix the
+object not found error</a></li>
+</ul></li>
+<li><a href="#error-2-could-not-find-function" id="toc-error-2-could-not-find-function">Error 2: Could not find
+function</a>
+<ul>
+<li><a href="#your-turn-fix-the-function-name-error" id="toc-your-turn-fix-the-function-name-error">Your turn: fix the
+function name error</a></li>
+</ul></li>
+<li><a href="#error-3-non-numeric-argument-to-binary-operator" id="toc-error-3-non-numeric-argument-to-binary-operator">Error 3:
+Non-numeric argument to binary operator</a>
+<ul>
+<li><a href="#your-turn-fix-the-type-error" id="toc-your-turn-fix-the-type-error">Your turn: fix the type
+error</a></li>
+</ul></li>
+<li><a href="#error-4-subscript-out-of-bounds" id="toc-error-4-subscript-out-of-bounds">Error 4: Subscript out of
+bounds</a>
+<ul>
+<li><a href="#your-turn-diagnose-a-subscript-error" id="toc-your-turn-diagnose-a-subscript-error">Your turn: diagnose a
+subscript error</a></li>
+</ul></li>
+<li><a href="#error-5-unexpected-symbol-unexpected-end-of-input" id="toc-error-5-unexpected-symbol-unexpected-end-of-input">Error 5:
+Unexpected symbol / unexpected end of input</a>
+<ul>
+<li><a href="#your-turn-fix-syntax-errors" id="toc-your-turn-fix-syntax-errors">Your turn: fix syntax
+errors</a></li>
+</ul></li>
+<li><a href="#how-to-get-help" id="toc-how-to-get-help">How to get
+help</a>
+<ul>
+<li><a href="#the-operator" id="toc-the-operator">1. The <code>?</code>
+operator</a></li>
+<li><a href="#google-the-error-message" id="toc-google-the-error-message">2. Google the error message</a></li>
+<li><a href="#check-your-variables-type" id="toc-check-your-variables-type">3. Check your variable’s
+type</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div id="why-errors-are-your-friends" class="section level2">
+<h2>Why errors are your friends</h2>
+<p>Every programmer — beginner and expert alike — encounters errors
+constantly. The key skill is being able to <strong>read</strong> an
+error message and understand what it is telling you. R’s errors are
+often very direct once you know how to read them.</p>
+<p>This module covers the most common errors you will encounter, what
+they mean, and how to fix them.</p>
+<blockquote>
+<p><strong>Rule of thumb:</strong> Read the <em>last line</em> of the
+error first. That’s usually the most informative part.</p>
+</blockquote>
+<hr />
+</div>
+<div id="error-vs-warning-vs-message" class="section level2">
+<h2>Error vs Warning vs Message</h2>
+<p>R has three levels of feedback:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Error</strong></td>
+<td>Something went wrong; execution stopped</td>
+</tr>
+<tr class="even">
+<td><strong>Warning</strong></td>
+<td>Something suspicious happened; execution continued</td>
+</tr>
+<tr class="odd">
+<td><strong>Message</strong></td>
+<td>Informational output; not a problem</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># This produces an ERROR - execution stops</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="st">&quot;hello&quot;</span>)</span></code></pre></div>
+<pre><code>## Error in `sqrt()`:
+## ! non-numeric argument to mathematical function</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># This produces a </span><span class="al">WARNING</span><span class="co"> - execution continues, but something is odd</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">log</span>(<span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
+<pre><code>## Warning in log(-1): NaNs produced</code></pre>
+<pre><code>## [1] NaN</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Messages are just informational (e.g. package loading)</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">message</span>(<span class="st">&quot;This is just an informational message, not an error&quot;</span>)</span></code></pre></div>
+<pre><code>## This is just an informational message, not an error</code></pre>
+<div class="static-quiz">
+<p class="static-quiz-caption">Quiz</p>
+<div class="static-question">
+<p class="static-question-text">Which type of R output stops code execution?</p>
+<ol type="A">
+<li>Error</li>
+<li>Warning</li>
+<li>Message</li>
+<li>All three</li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+Error
+</p>
+</details>
+</div>
+</div>
+<hr />
+</div>
+<div id="error-1-object-not-found" class="section level2">
+<h2>Error 1: Object not found</h2>
+<p><strong>Message:</strong>
+<code>Error: object &#39;x&#39; not found</code></p>
+<p>This is the most common beginner error. It means you are trying to
+use a variable that doesn’t exist in the current environment — usually
+because: - You made a typo in the variable name - You forgot to run the
+line that creates the variable - You created it in a different script or
+session</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># We never created `speices` (note the typo!)</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">mean</span>(speices)</span></code></pre></div>
+<pre><code>## Error:
+## ! object &#39;speices&#39; not found</code></pre>
+<p><strong>Fix:</strong> Check the spelling, and make sure the variable
+has been created.</p>
+<div id="your-turn-fix-the-object-not-found-error" class="section level3">
+<h3>Your turn: fix the object not found error</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># This code has a typo — fix it so it runs without error</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>species_count <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">8</span>, <span class="dv">33</span>, <span class="dv">21</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="fu">sum</span>(species_counts)   <span class="co"># &lt;-- error here!</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>total</span></code></pre></div>
+<details class="hint">
+<summary>
+Show hint
+</summary>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Look carefully at the variable name in sum() vs the one you created</span></span></code></pre></div>
+</details>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>species_count <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">8</span>, <span class="dv">33</span>, <span class="dv">21</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="fu">sum</span>(species_count)   <span class="co"># fixed: removed the &#39;s&#39;</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>total</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="error-2-could-not-find-function" class="section level2">
+<h2>Error 2: Could not find function</h2>
+<p><strong>Message:</strong>
+<code>Error: could not find function &quot;myfunction&quot;</code></p>
+<p>This means R doesn’t know about the function. Usually because: - You
+misspelled the function name - You forgot to load a package that
+provides the function - The function doesn’t exist</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="co"># calculate_mean doesn&#39;t exist — did you mean mean()?</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">calculate_mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>## Error in `calculate_mean()`:
+## ! could not find function &quot;calculate_mean&quot;</code></pre>
+<p><strong>Fix:</strong> Check spelling (<code>?mean</code>,
+<code>?read.csv</code>). If the function is from a package, load it with
+<code>library(packagename)</code>.</p>
+<div id="your-turn-fix-the-function-name-error" class="section level3">
+<h3>Your turn: fix the function name error</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Fix the two function name errors below</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>masses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.1</span>, <span class="fl">4.2</span>, <span class="fl">3.8</span>, <span class="fl">5.0</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">Median</span>(masses)           <span class="co"># error 1</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median:&quot;</span>, result, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>sd_val <span class="ot">&lt;-</span> <span class="fu">standard_deviation</span>(masses)  <span class="co"># error 2</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, sd_val, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<details class="hint">
+<summary>
+Show hint
+</summary>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="co"># R is case-sensitive: Median() vs median()</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="co"># standard_deviation() doesn&#39;t exist — the base R function is sd()</span></span></code></pre></div>
+</details>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>masses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.1</span>, <span class="fl">4.2</span>, <span class="fl">3.8</span>, <span class="fl">5.0</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">median</span>(masses)</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median:&quot;</span>, result, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>sd_val <span class="ot">&lt;-</span> <span class="fu">sd</span>(masses)</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, sd_val, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="error-3-non-numeric-argument-to-binary-operator" class="section level2">
+<h2>Error 3: Non-numeric argument to binary operator</h2>
+<p><strong>Message:</strong>
+<code>Error in ... : non-numeric argument to binary operator</code></p>
+<p>You tried to do arithmetic on something that isn’t a number.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>weight <span class="ot">&lt;-</span> <span class="st">&quot;3.5 kg&quot;</span>   <span class="co"># stored as a string, not a number!</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>weight <span class="sc">*</span> <span class="dv">2</span></span></code></pre></div>
+<pre><code>## Error in `weight * 2`:
+## ! non-numeric argument to binary operator</code></pre>
+<p><strong>Fix:</strong> Make sure numeric values aren’t stored as
+characters. Use <code>as.numeric()</code> if needed. Check your data
+with <code>class()</code> or <code>str()</code>.</p>
+<div id="your-turn-fix-the-type-error" class="section level3">
+<h3>Your turn: fix the type error</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="co"># These values are characters because they have units embedded</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="co"># Fix the code so the mean computes correctly</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>heights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1.65&quot;</span>, <span class="st">&quot;1.72&quot;</span>, <span class="st">&quot;1.80&quot;</span>, <span class="st">&quot;1.58&quot;</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a><span class="co"># Convert heights to numeric first, then compute mean</span></span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>mean_height <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">___</span>(heights))</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a>mean_height</span></code></pre></div>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>heights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1.65&quot;</span>, <span class="st">&quot;1.72&quot;</span>, <span class="st">&quot;1.80&quot;</span>, <span class="st">&quot;1.58&quot;</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>mean_height <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">as.numeric</span>(heights))</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>mean_height</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="error-4-subscript-out-of-bounds" class="section level2">
+<h2>Error 4: Subscript out of bounds</h2>
+<p><strong>Message:</strong>
+<code>Error: subscript out of bounds</code></p>
+<p>You tried to access an element at an index that doesn’t exist.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>x[<span class="dv">10</span>]   <span class="co"># there is no 10th element — returns NA, not an error for vectors...</span></span></code></pre></div>
+<pre><code>## [1] NA</code></pre>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="co"># but for lists or matrices, it&#39;s an actual error:</span></span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>my_list <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">a =</span> <span class="dv">1</span>, <span class="at">b =</span> <span class="dv">2</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>my_list[[<span class="dv">5</span>]]   <span class="co"># no 5th element!</span></span></code></pre></div>
+<pre><code>## Error in `my_list[[5]]`:
+## ! subscript out of bounds</code></pre>
+<p><strong>Fix:</strong> Check the length of your object with
+<code>length()</code>, <code>nrow()</code>, or <code>ncol()</code>.</p>
+<div id="your-turn-diagnose-a-subscript-error" class="section level3">
+<h3>Your turn: diagnose a subscript error</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>barley_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/programming/2_working_with_dataframes/data/barley.csv&quot;</span></span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>barley <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(barley_url)</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="co"># How many rows does barley have?</span></span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="fu">nrow</span>(barley)</span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="co"># This line tries to get a row that may not exist — find the last valid row</span></span>
+<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="co"># and fix the index</span></span>
+<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a>barley[<span class="dv">200</span>, ]   <span class="co"># does row 200 exist? Check nrow() first!</span></span></code></pre></div>
+<details class="hint">
+<summary>
+Show hint
+</summary>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="co"># nrow(barley) tells you the maximum valid row index</span></span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a><span class="co"># If nrow is 120, valid indices are 1 to 120</span></span></code></pre></div>
+</details>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>barley_url <span class="ot">&lt;-</span> <span class="st">&quot;https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/programming/2_working_with_dataframes/data/barley.csv&quot;</span></span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>barley <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(barley_url)</span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a><span class="fu">nrow</span>(barley)   <span class="co"># 120 rows — so max index is 120</span></span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>barley[<span class="dv">120</span>, ]  <span class="co"># last row</span></span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="error-5-unexpected-symbol-unexpected-end-of-input" class="section level2">
+<h2>Error 5: Unexpected symbol / unexpected end of input</h2>
+<p><strong>Message:</strong>
+<code>Error: unexpected symbol in &quot;...&quot;</code> or
+<code>unexpected end of input</code></p>
+<p>R couldn’t parse your code — usually a syntax error: - Missing a
+closing bracket <code>)</code>, <code>}</code>, or <code>]</code> -
+Missing a comma between arguments - Using <code>=</code> where you meant
+<code>==</code></p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="co"># Missing closing parenthesis</span></span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a><span class="co"># result &lt;- mean(c(1, 2, 3)   # would error if uncommented</span></span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a><span class="co"># Missing comma</span></span>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span>)  <span class="co"># error: missing commas</span></span></code></pre></div>
+<pre><code>## Error in parse(text = input): &lt;text&gt;:5:15: unexpected numeric constant
+## 4: # Missing comma
+## 5: result &lt;- c(1 2
+##                  ^</code></pre>
+<div id="your-turn-fix-syntax-errors" class="section level3">
+<h3>Your turn: fix syntax errors</h3>
+<div class="exercise-label">
+Your turn — try this in RStudio
+</div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="co"># Fix the three syntax errors in this code</span></span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span> <span class="dv">30</span>, <span class="dv">40</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">mean</span>(my_data <span class="sc">&gt;</span> <span class="dv">20</span>) {</span>
+<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Mean is above 20</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a>}</span></code></pre></div>
+<details class="hint">
+<summary>
+Show hint
+</summary>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a><span class="co"># 1. Missing comma between 20 and 30</span></span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a><span class="co"># 2. The closing ) on if() is in the wrong place</span></span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a><span class="co"># 3. mean(my_data) &gt; 20, not mean(my_data &gt; 20) — different logic!</span></span></code></pre></div>
+</details>
+<details class="solution">
+<summary>
+Show solution
+</summary>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>)   <span class="co"># added missing comma</span></span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">mean</span>(my_data) <span class="sc">&gt;</span> <span class="dv">20</span>) {      <span class="co"># moved ) to after my_data, &gt; 20 outside</span></span>
+<span id="cb33-4"><a href="#cb33-4" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Mean is above 20</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb33-5"><a href="#cb33-5" tabindex="-1"></a>}</span></code></pre></div>
+</details>
+<hr />
+</div>
+</div>
+<div id="how-to-get-help" class="section level2">
+<h2>How to get help</h2>
+<div id="the-operator" class="section level3">
+<h3>1. The <code>?</code> operator</h3>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a>?mean          <span class="co"># opens the help page for mean()</span></span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>?read.csv      <span class="co"># help for read.csv</span></span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>?<span class="st">&quot;[&quot;</span>           <span class="co"># help for the indexing operator</span></span></code></pre></div>
+</div>
+<div id="google-the-error-message" class="section level3">
+<h3>2. Google the error message</h3>
+<p>Copy the error message (without your specific variable names) and
+paste it into Google. Add “R” at the start. For example:</p>
+<blockquote>
+<p>R “non-numeric argument to binary operator”</p>
+</blockquote>
+<p>Stack Overflow will have an answer almost every time.</p>
+</div>
+<div id="check-your-variables-type" class="section level3">
+<h3>3. Check your variable’s type</h3>
+<p>When something doesn’t behave as expected, always check:</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">&quot;3.14&quot;</span>  <span class="co"># looks like a number, but it&#39;s a string!</span></span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a><span class="fu">class</span>(x)</span></code></pre></div>
+<pre><code>## [1] &quot;character&quot;</code></pre>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">is.numeric</span>(x)</span></code></pre></div>
+<pre><code>## [1] FALSE</code></pre>
+<div class="static-quiz">
+<p class="static-quiz-caption">Quiz</p>
+<div class="static-question">
+<p class="static-question-text">You get <code>Error: object &#39;df&#39; not found</code>. What is the most likely cause?</p>
+<ol type="A">
+<li>The variable <code>df</code> was never created, or was created with a different name</li>
+<li>The data frame is empty</li>
+<li><code>df</code> is a reserved keyword in R</li>
+<li>You need to install a package</li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+The variable <code>df</code> was never created, or was created with a different name
+</p>
+</details>
+</div>
+<div class="static-question">
+<p class="static-question-text">You get <code>could not find function &#39;ggplot&#39;</code>. What should you do?</p>
+<ol type="A">
+<li>Run <code>library(ggplot2)</code> to load the package first</li>
+<li>Reinstall R</li>
+<li>Use <code>ggplot::plot()</code> instead</li>
+<li>Check if the data frame has a column called ggplot</li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+Run <code>library(ggplot2)</code> to load the package first
+</p>
+</details>
+</div>
+<div class="static-question">
+<p class="static-question-text">What is the best first step when you encounter an error message?</p>
+<ol type="A">
+<li>Read the error message carefully — especially the last line</li>
+<li>Delete the offending line of code</li>
+<li>Restart R and try again</li>
+<li>Ask for help immediately</li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+Read the error message carefully — especially the last line
+</p>
+</details>
+</div>
+<div class="static-question">
+<p class="static-question-text">What function lets you check the type of an object?</p>
+<ol type="A">
+<li><code>class()</code> or <code>typeof()</code></li>
+<li><code>type()</code></li>
+<li><code>kind()</code></li>
+<li><code>format()</code></li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p>
+<strong>Correct answer: </strong>
+<code>class()</code> or <code>typeof()</code>
+</p>
+</details>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

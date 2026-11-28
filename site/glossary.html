@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>Glossary · ARU Bioinformatics</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="getting_started.html">Get started</a>
+      <a href="general.html">Terminal</a>
+      <a href="using_r.html">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html">Bioinformatics</a>
+      <a href="git.html">Git</a>
+      <a href="howto.html">How do I…?</a>
+      <a href="glossary.html" class="current">Glossary</a>
+    </nav>
+    <h1>Glossary</h1>
+    <p class="subtitle">Plain-English definitions of the jargon used across the site</p>
+  </header>
+
+  <main>
+    <p>Use your browser's find function (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>F</kbd>) or jump to a letter. Each
+      term is tagged with the area it comes from: <span class="badge">terminal</span> <span class="badge">R</span>
+      <span class="badge">stats</span> <span class="badge">bioinformatics</span> <span class="badge">git</span>.</p>
+
+    <nav class="az" aria-label="Jump to letter">
+      <a href="#A">A</a><a href="#B">B</a><a href="#C">C</a><a href="#D">D</a><a href="#E">E</a><a href="#F">F</a>
+      <a href="#G">G</a><a href="#H">H</a><a href="#I">I</a><a href="#L">L</a><a href="#M">M</a><a href="#N">N</a>
+      <a href="#O">O</a><a href="#P">P</a><a href="#Q">Q</a><a href="#R">R</a><a href="#S">S</a><a href="#T">T</a>
+      <a href="#V">V</a><a href="#W">W</a><a href="#zsh">Z</a>
+    </nav>
+
+    <dl class="glossary">
+      <dt id="A">Absolute path <span class="badge">terminal</span></dt>
+      <dd>A file location written out in full from the root of the file system, starting with <code>/</code>, such as
+        <code>/home/sam/data/reads.fastq</code>. It works wherever you are. Compare <a href="#relative-path">relative
+          path</a>.</dd>
+
+      <dt id="alignment">Alignment <span class="badge">bioinformatics</span></dt>
+      <dd>Lining up sequences so that matching positions sit in the same column. <em>Pairwise</em> alignment compares
+        two sequences (as BLAST does). <em>Multiple sequence alignment</em> compares many. <em>Read alignment</em>
+        (or mapping) finds where each sequencing read came from in a reference genome.</dd>
+
+      <dt id="argument">Argument <span class="badge">terminal</span> <span class="badge">R</span></dt>
+      <dd>A value you give to a command or function. In <code>head -n 5 file.txt</code>, <code>-n 5</code> is an
+        option and <code>file.txt</code> is an argument. In <code>mean(x, na.rm = TRUE)</code>, <code>x</code> and
+        <code>na.rm</code> are arguments.</dd>
+
+      <dt id="assembly">Assembly <span class="badge">bioinformatics</span></dt>
+      <dd>Rebuilding a long genome sequence from many short, overlapping reads, like solving a jigsaw. The
+        rebuilt stretches of sequence are called <em>contigs</em>.</dd>
+
+      <dt id="B">BAM <span class="badge">bioinformatics</span></dt>
+      <dd>The compressed, binary version of a <a href="#S">SAM</a> file. It is smaller and faster to work with, but
+        you need a tool such as <code>samtools view</code> to read it.</dd>
+
+      <dt id="bash">Bash <span class="badge">terminal</span></dt>
+      <dd>The most common <a href="#shell">shell</a> on Linux, and the default in WSL. Scripts in these tutorials are
+        bash scripts. Modern Macs use <a href="#zsh">zsh</a>, which is nearly identical for everyday use.</dd>
+
+      <dt id="bed">BED <span class="badge">bioinformatics</span></dt>
+      <dd>A simple tab-separated format for genomic regions: chromosome, start and end. BED counts from 0, unlike
+        <a href="#gff">GFF</a>, which counts from 1. Watch out for this.</dd>
+
+      <dt id="blast">BLAST <span class="badge">bioinformatics</span></dt>
+      <dd>Basic Local Alignment Search Tool. It searches a database for sequences similar to yours, and is usually
+        the first thing to try with an unknown sequence.</dd>
+
+      <dt id="C">CIGAR string <span class="badge">bioinformatics</span></dt>
+      <dd>A compact code in a SAM/BAM file describing how a read lines up with the reference. For example,
+        <code>50M2I48M</code> means 50 matches, a 2-base insertion, then 48 matches.</dd>
+
+      <dt id="conda">conda <span class="badge">bioinformatics</span></dt>
+      <dd>A package manager that installs software into separate <em>environments</em>, so different projects can use
+        different versions without clashing. The <em>bioconda</em> channel provides most bioinformatics tools.</dd>
+
+      <dt id="confidence-interval">Confidence interval <span class="badge">stats</span></dt>
+      <dd>A range of plausible values for a population quantity, such as a mean, calculated from your sample. If you
+        repeated the study many times, about 95% of the 95% confidence intervals would contain the true value.</dd>
+
+      <dt id="console">Console <span class="badge">R</span></dt>
+      <dd>The RStudio pane where R runs commands and prints results. Code typed there isn't saved: write it in a
+        <a href="#script">script</a> instead.</dd>
+
+      <dt id="coverage">Coverage (depth) <span class="badge">bioinformatics</span></dt>
+      <dd>How many sequencing reads overlap a given position in the genome. More depth means more confidence in a
+        variant call. For example, "30×" means 30 reads on average.</dd>
+
+      <dt id="csv">CSV <span class="badge">R</span></dt>
+      <dd>Comma-separated values: a plain-text table with one row per line and commas between the columns. It is
+        the safest way to move data between Excel and R.</dd>
+
+      <dt id="D">Data frame <span class="badge">R</span></dt>
+      <dd>R's table: rows are observations and columns are variables. Each column can hold a different type (numbers,
+        text, factors).</dd>
+
+      <dt id="degrees-of-freedom">Degrees of freedom <span class="badge">stats</span></dt>
+      <dd>Roughly, the number of independent pieces of information left over to estimate variability once your model
+        has been fitted. It is reported alongside test statistics, as in t(48) = 2.31.</dd>
+
+      <dt id="directory">Directory <span class="badge">terminal</span></dt>
+      <dd>Another word for a folder.</dd>
+
+      <dt id="E">Effect size <span class="badge">stats</span></dt>
+      <dd>How <em>big</em> a difference or relationship is, such as a difference in means, Cohen's d or r². A p-value
+        only tells you whether an effect is detectable. Always report the effect size too.</dd>
+
+      <dt id="environment-variable">Environment variable <span class="badge">terminal</span></dt>
+      <dd>A named value your shell keeps track of, such as <code>$HOME</code> (your home folder) or
+        <a href="#path-variable"><code>$PATH</code></a>. See them with <code>echo $HOME</code>.</dd>
+
+      <dt id="e-value">E-value <span class="badge">bioinformatics</span></dt>
+      <dd>In BLAST, the number of hits this good you'd expect by chance alone. The closer to zero, the more
+        significant the match.</dd>
+
+      <dt id="F">Factor <span class="badge">R</span></dt>
+      <dd>R's type for categorical data, such as sex or treatment group. It stores the possible values as
+        <em>levels</em>.</dd>
+
+      <dt id="fasta">FASTA <span class="badge">bioinformatics</span></dt>
+      <dd>The simplest sequence format. A header line starting with <code>&gt;</code> is followed by one or more
+        lines of sequence.</dd>
+
+      <dt id="fastq">FASTQ <span class="badge">bioinformatics</span></dt>
+      <dd>The format sequencing machines produce. Each read takes four lines: a header starting with <code>@</code>,
+        the sequence, a <code>+</code> line, and a quality score for every base. See <a href="#phred">Phred
+          score</a>.</dd>
+
+      <dt id="flag">Flag (option) <span class="badge">terminal</span></dt>
+      <dd>A setting that changes how a command behaves, usually starting with <code>-</code> or <code>--</code>. In
+        <code>ls -l</code>, <code>-l</code> is a flag.</dd>
+
+      <dt id="function">Function <span class="badge">R</span></dt>
+      <dd>A reusable piece of code that takes inputs (<a href="#argument">arguments</a>) and returns an output, such as
+        <code>mean()</code>, <code>read.csv()</code> or one you write yourself.</dd>
+
+      <dt id="G">ggplot2 <span class="badge">R</span></dt>
+      <dd>The most popular R package for making plots. You build a plot up in layers using the "grammar of
+        graphics".</dd>
+
+      <dt id="gff">GFF <span class="badge">bioinformatics</span></dt>
+      <dd>General Feature Format: a tab-separated file describing where the genes, exons and other features are in
+        a genome. Positions count from 1.</dd>
+
+      <dt id="git">git <span class="badge">git</span></dt>
+      <dd>Version control software. It records snapshots (<em>commits</em>) of your project so you can see what
+        changed and go back to an earlier version. <em>GitHub</em> is a website for storing and sharing git
+        repositories.</dd>
+
+      <dt id="glm">GLM <span class="badge">stats</span></dt>
+      <dd>Generalised linear model: an extension of linear regression for responses that aren't normally
+        distributed, such as counts (Poisson) or yes/no outcomes (binomial).</dd>
+
+      <dt id="H">Home directory <span class="badge">terminal</span></dt>
+      <dd>Your personal folder, written <code>~</code>. <code>cd</code> on its own takes you there.</dd>
+
+      <dt id="hypothesis">Hypothesis (null and alternative) <span class="badge">stats</span></dt>
+      <dd>The null hypothesis (H₀) says there is no effect or difference. The alternative (H₁) says there is. A
+        statistical test asks how surprising your data would be if H₀ were true.</dd>
+
+      <dt id="I">Index <span class="badge">bioinformatics</span> <span class="badge">R</span></dt>
+      <dd>In bioinformatics, a helper file that lets tools jump straight to part of a large file, such as a
+        <code>.bai</code> for a BAM or a <code>.fai</code> for a FASTA. In R, indexing means picking out elements with
+        square brackets, as in <code>x[3]</code> or <code>d[d$height &gt; 170, ]</code>.</dd>
+
+      <dt id="L">learnr <span class="badge">R</span></dt>
+      <dd>The R package behind our interactive tutorials. Open a tutorial's <code>.Rmd</code> in RStudio and click
+        <em>Run Document</em>.</dd>
+
+      <dt id="M">Mapping quality (MAPQ) <span class="badge">bioinformatics</span></dt>
+      <dd>How confident the aligner is that a read is placed in the right spot. Reads from repeated sequences get a
+        low MAPQ.</dd>
+
+      <dt id="N">NA <span class="badge">R</span></dt>
+      <dd>R's marker for a missing value. Many functions return <code>NA</code> if any input is missing, unless you add
+        <code>na.rm = TRUE</code>.</dd>
+
+      <dt id="newick">Newick <span class="badge">bioinformatics</span></dt>
+      <dd>A text format for phylogenetic trees using nested brackets, for example
+        <code>((human,chimp),mouse);</code>.</dd>
+
+      <dt id="normal-distribution">Normal distribution <span class="badge">stats</span></dt>
+      <dd>The symmetrical, bell-shaped distribution. Many tests (t-test, ANOVA, linear regression) assume the data or
+        the residuals are roughly normal.</dd>
+
+      <dt id="O">Object <span class="badge">R</span></dt>
+      <dd>Anything you've stored in R with <code>&lt;-</code>: a number, a vector, a data frame, a model or a plot.</dd>
+
+      <dt id="P">p-value <span class="badge">stats</span></dt>
+      <dd>The probability of getting results at least as extreme as yours <em>if the null hypothesis were true</em>.
+        It is <em>not</em> the probability that the null hypothesis is true.</dd>
+
+      <dt id="package">Package <span class="badge">R</span></dt>
+      <dd>An add-on that gives R extra functions. Install it once with <code>install.packages()</code>, then load it
+        each session with <code>library()</code>.</dd>
+
+      <dt id="path-variable">$PATH <span class="badge">terminal</span></dt>
+      <dd>The list of folders your shell searches for programs. If a program's folder isn't on your
+        <code>$PATH</code>, you get <em>command not found</em>.</dd>
+
+      <dt id="phred">Phred score <span class="badge">bioinformatics</span></dt>
+      <dd>A base-quality score in a FASTQ file. Q = −10 log₁₀(error probability), so Q20 means a 1 in 100 chance the
+        base is wrong, and Q30 means 1 in 1,000. It is stored as one text character per base.</dd>
+
+      <dt id="phylogeny">Phylogenetic tree <span class="badge">bioinformatics</span></dt>
+      <dd>A branching diagram of the evolutionary relationships between sequences or species.</dd>
+
+      <dt id="pipe">Pipe <span class="badge">terminal</span></dt>
+      <dd>The <code>|</code> symbol, which sends one command's output straight into the next:
+        <code>grep "&gt;" seqs.fa | wc -l</code>. R has a pipe too: <code>|&gt;</code>.</dd>
+
+      <dt id="pipeline">Pipeline <span class="badge">bioinformatics</span></dt>
+      <dd>A series of analysis steps where each step's output feeds the next. An example is
+        reads → QC → alignment → variant calling.</dd>
+
+      <dt id="Q">Quality control (QC) <span class="badge">bioinformatics</span></dt>
+      <dd>Checking raw data before analysing it, for example read quality, adapter contamination and duplication,
+        with tools such as FastQC.</dd>
+
+      <dt id="R">R Markdown <span class="badge">R</span></dt>
+      <dd>A file (<code>.Rmd</code>) that mixes text with chunks of R code. <em>Knitting</em> runs the code and produces a
+        report (Word, HTML or PDF) with the results included.</dd>
+
+      <dt id="read">Read <span class="badge">bioinformatics</span></dt>
+      <dd>One piece of sequence produced by a sequencing machine. With <em>paired-end</em> sequencing, the two ends
+        of the same DNA fragment are sequenced, giving two linked reads.</dd>
+
+      <dt id="redirection">Redirection <span class="badge">terminal</span></dt>
+      <dd>Sending a command's output to a file instead of the screen. <code>&gt;</code> overwrites the file and
+        <code>&gt;&gt;</code> adds to the end of it.</dd>
+
+      <dt id="reference-genome">Reference genome <span class="badge">bioinformatics</span></dt>
+      <dd>A high-quality assembled genome for a species, used as the coordinate system that reads are mapped to and
+        that variants are described against.</dd>
+
+      <dt id="relative-path">Relative path <span class="badge">terminal</span> <span class="badge">R</span></dt>
+      <dd>A file location given relative to where you are now, such as <code>data/reads.fastq</code> or
+        <code>../results</code>. <code>..</code> means the folder above.</dd>
+
+      <dt id="repository">Repository (repo) <span class="badge">git</span></dt>
+      <dd>A project folder tracked by git, including its full history.</dd>
+
+      <dt id="reproducible">Reproducible <span class="badge">stats</span> <span class="badge">R</span></dt>
+      <dd>Analysis that someone else, or you in six months' time, can re-run and get the same results. Scripts,
+        raw data kept untouched, and version control make this possible.</dd>
+
+      <dt id="residuals">Residuals <span class="badge">stats</span></dt>
+      <dd>The differences between the observed values and the values your model predicts. Checking residuals is
+        how you test a model's assumptions.</dd>
+
+      <dt id="S">SAM <span class="badge">bioinformatics</span></dt>
+      <dd>Sequence Alignment/Map: a tab-separated text format recording where each read aligns to a reference, with
+        11 mandatory columns. See <a href="#B">BAM</a>.</dd>
+
+      <dt id="script">Script <span class="badge">terminal</span> <span class="badge">R</span></dt>
+      <dd>A text file of commands that can be run in one go, such as <code>.sh</code> for bash or <code>.R</code> for R.
+        Scripts make your work repeatable.</dd>
+
+      <dt id="shell">Shell <span class="badge">terminal</span></dt>
+      <dd>The program that reads the commands you type in the terminal and runs them. Examples are <a href="#bash">bash</a>
+        and <a href="#zsh">zsh</a>.</dd>
+
+      <dt id="standard-error">Standard error <span class="badge">stats</span></dt>
+      <dd>How much a sample estimate, such as a mean, would vary from sample to sample. For the mean, it is the
+        standard deviation divided by √n.</dd>
+
+      <dt id="stdout">Standard input, output and error <span class="badge">terminal</span></dt>
+      <dd>The three streams every command has: input in (stdin), results out (stdout), and error messages out
+        (stderr). Pipes and redirection connect them.</dd>
+
+      <dt id="T">Terminal <span class="badge">terminal</span></dt>
+      <dd>The window where you type commands. The terminal shows you the <a href="#shell">shell</a>, which does the
+        work.</dd>
+
+      <dt id="tidy-data">Tidy data <span class="badge">R</span></dt>
+      <dd>A table where each row is one observation, each column is one variable, and each cell holds a single
+        value. Most R functions expect data in this shape.</dd>
+
+      <dt id="V">Variable <span class="badge">R</span> <span class="badge">stats</span></dt>
+      <dd>In programming, a name that stores a value (<code>x &lt;- 5</code>). In statistics, a measured
+        characteristic, such as height. <em>Dependent</em> (response) variables are measured, and
+        <em>independent</em> (explanatory) variables are thought to influence them.</dd>
+
+      <dt id="variant">Variant <span class="badge">bioinformatics</span></dt>
+      <dd>A position where a sample's DNA differs from the reference. Examples are a single-base change (SNP or
+        SNV) and a small insertion or deletion (indel).</dd>
+
+      <dt id="vcf">VCF <span class="badge">bioinformatics</span></dt>
+      <dd>Variant Call Format: a tab-separated file listing variants, with each one's position, reference and
+        alternative alleles, and quality.</dd>
+
+      <dt id="vector">Vector <span class="badge">R</span></dt>
+      <dd>R's basic data structure: an ordered set of values of the same type, made with <code>c()</code>. Each column
+        of a data frame is a vector.</dd>
+
+      <dt id="W">Working directory <span class="badge">terminal</span> <span class="badge">R</span></dt>
+      <dd>The folder a program is currently "in", where relative paths start from. Use <code>pwd</code> in the
+        terminal or <code>getwd()</code> in R.</dd>
+
+      <dt id="wsl">WSL <span class="badge">terminal</span></dt>
+      <dd>Windows Subsystem for Linux: a real Linux system running inside Windows. It is the recommended way to use
+        the terminal on a Windows PC.</dd>
+
+      <dt id="zsh">zsh <span class="badge">terminal</span></dt>
+      <dd>The default shell on modern Macs. It is very similar to <a href="#bash">bash</a>. Its settings file is
+        <code>~/.zshrc</code>.</dd>
+    </dl>
+  </main>
+
+  <footer>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+  <link rel="stylesheet" href="css/site.css">
+  <title>Get started · ARU Bioinformatics</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="getting_started.html" class="current">Get started</a>
+      <a href="general.html">Terminal</a>
+      <a href="using_r.html">R</a>
+      <a href="statistics_in_r.html">Statistics</a>
+      <a href="bioinformatics.html">Bioinformatics</a>
+      <a href="git.html">Git</a>
+      <a href="howto.html">How do I…?</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+    <h1>Get started</h1>
+    <p class="subtitle">Set up your computer once and you're ready for every tutorial on the site</p>
+  </header>
+
+  <main>
+    <p class="lead">This page gets your own laptop ready for the tutorials. It takes about an hour, and most of
+      that is waiting for downloads. Work through the steps in order. If something goes wrong, the
+      <a href="#help">getting help</a> section explains how to ask for help.</p>
+
+    <h2>Contents</h2>
+    <ol class="toc-inline">
+      <li><a href="#terminal">Set up a terminal</a></li>
+      <li><a href="#r">Install R and RStudio</a></li>
+      <li><a href="#packages">Install the R packages</a></li>
+      <li><a href="#run-tutorials">Run the interactive R tutorials</a></li>
+      <li><a href="#conda">Install bioinformatics software</a></li>
+      <li><a href="#organise">Organise your work</a></li>
+      <li><a href="#help">Getting help</a></li>
+    </ol>
+
+    <h2 id="terminal">1. Set up a terminal</h2>
+    <p>A terminal lets you control your computer by typing commands. Most bioinformatics software only works this
+      way. How you get one depends on your computer:</p>
+    <dl>
+      <dt>Mac</dt>
+      <dd>You already have one. Press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <em>Terminal</em> and press
+        <kbd>Enter</kbd>.</dd>
+      <dt>Windows</dt>
+      <dd>Install the <strong>Windows Subsystem for Linux (WSL)</strong>, which gives you a real Linux (Ubuntu)
+        terminal inside Windows. Open <em>PowerShell</em> as administrator, run <code>wsl --install</code>, restart,
+        then open the <em>Ubuntu</em> app and choose a username and password. Microsoft's
+        <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL install guide</a> has the details.
+        Use the Ubuntu terminal for all of the terminal tutorials, not PowerShell or Command Prompt.</dd>
+      <dt>Chromebook</dt>
+      <dd>Turn on the <a href="https://chromeos.dev/en/productivity/terminal">Linux development environment</a> in
+        Settings.</dd>
+      <dt>Linux</dt>
+      <dd>You're already set. Open your terminal application.</dd>
+    </dl>
+    <p>Check it works by typing <code>pwd</code> and pressing <kbd>Enter</kbd>. You should see the path of your home
+      folder.</p>
+    <div class="callout warn">
+      <span class="callout-title">Mac users: do this once</span>
+      <p>The tutorials explain commands with comments that start with <code>#</code>. By default, the Mac's shell (zsh)
+        doesn't understand comments typed at the prompt, and you'll get <code>zsh: command not found: #</code>. Fix
+        it by running this line, then closing and reopening Terminal:</p>
+      <pre><code>echo 'setopt interactivecomments' &gt;&gt; ~/.zshrc</code></pre>
+    </div>
+    <p> The first terminal tutorial, <a href="../general/the_basics/pdf/the_basics.pdf">The basics</a>, covers
+      this setup in more detail.</p>
+
+    <h2 id="r">2. Install R and RStudio</h2>
+    <p><strong>R</strong> is the programming language. <strong>RStudio</strong> is the program you use to write and run R,
+      a bit like Word is to text. Install them in this order:</p>
+    <ol>
+      <li>R from <a href="https://cran.r-project.org/">CRAN</a>. Choose the download for your operating system
+        (Mac users: pick the Apple silicon build for M-series Macs, or the Intel build for older Macs).</li>
+      <li>RStudio Desktop from <a href="https://posit.co/download/rstudio-desktop/">Posit</a> (free).</li>
+    </ol>
+    <p>Open <strong>RStudio</strong> (not R itself), type <code>1 + 1</code> into the <em>Console</em> pane and press
+      <kbd>Enter</kbd>. If you see <code>[1] 2</code>, it works.</p>
+    <div class="callout">
+      <span class="callout-title">Can't install software on your computer?</span>
+      <p><a href="https://posit.cloud/">Posit Cloud</a> runs RStudio in your web browser, with nothing to install, and
+        its free plan is enough for these tutorials. Everything else on this page works the same way there.</p>
+    </div>
+
+    <h2 id="packages">3. Install the R packages</h2>
+    <p>Packages add extra functions to R. Copy this line into the RStudio <em>Console</em> and press
+      <kbd>Enter</kbd>. It installs everything the R and statistics tutorials use, and only needs doing once:</p>
+    <pre><code>install.packages(c("learnr", "ggplot2", "dplyr", "kableExtra", "lsr", "meta"))</code></pre>
+    <p>Lots of red text scrolling past is normal: R reports its progress in red. Installation has only failed if
+      the last lines contain the word <code>Error</code>.</p>
+
+    <h2 id="run-tutorials">4. Run the interactive R tutorials</h2>
+    <p>The R programming tutorials are <a href="https://rstudio.github.io/learnr/">learnr</a> tutorials. Each one
+      runs in your browser, with code boxes you can edit and run, hints, solutions, and quizzes that tell you
+      straight away whether you're right. Every tutorial also has a <strong>read-only version</strong> on this website,
+      which is handy for revision. You need R to do the exercises, though.</p>
+
+    <h3>Option A: download one tutorial</h3>
+    <ol>
+      <li>Open the tutorial's read-only page from the <a href="using_r.html">Using R</a> page.</li>
+      <li>Click <strong>download the .Rmd</strong> in the yellow box at the top, and save the file somewhere sensible.</li>
+      <li>Open the <code>.Rmd</code> file in RStudio (<em>File → Open File…</em>).</li>
+      <li>Click <strong>Run Document</strong> at the top of the editor. The tutorial opens in a new window.</li>
+    </ol>
+
+    <h3>Option B: download everything at once</h3>
+    <p>Run this in the RStudio Console. It downloads the whole course into a folder called
+      <code>bioinformatics-main</code> inside your current working directory (run <code>getwd()</code> to see where that is):</p>
+    <pre><code>download.file(
+  "https://github.com/ARU-life-sciences/bioinformatics/archive/refs/heads/main.zip",
+  destfile = "aru_bioinformatics.zip", mode = "wb"
+)
+unzip("aru_bioinformatics.zip")</code></pre>
+    <p>The R tutorials are in <code>bioinformatics-main/R/programming/</code>. Open any <code>.Rmd</code> file and
+      click <strong>Run Document</strong>.</p>
+
+    <div class="callout warn">
+      <span class="callout-title">Troubleshooting</span>
+      <ul>
+        <li><strong>There's a <em>Knit</em> button but no <em>Run Document</em>:</strong> learnr isn't installed. Go back to
+          <a href="#packages">step 3</a>.</li>
+        <li><strong>"could not resolve host" or data won't load:</strong> the tutorials download their data from the
+          internet, so check your connection.</li>
+        <li><strong>A tutorial opens with your old answers:</strong> learnr remembers your progress. Click
+          <em>Start Over</em> at the bottom of the tutorial's menu to reset it.</li>
+      </ul>
+    </div>
+
+    <h2 id="conda">5. Install bioinformatics software (later)</h2>
+    <p>You won't need this until the command-line bioinformatics tutorials. Bioinformatics tools are installed with
+      <strong>conda</strong>, a package manager that keeps each project's software in its own tidy
+      <em>environment</em>. The <a href="../fundamentals/reads_to_variants/pdf/reads_to_variants.pdf">reads-to-variants
+        tutorial</a> walks you through installing it step by step.</p>
+
+    <h2 id="organise">6. Organise your work</h2>
+    <p>A little organisation now saves hours of searching later, and it is what makes your analysis
+      <em>reproducible</em>.</p>
+    <ul>
+      <li><strong>Make one folder per project</strong>, with sub-folders such as <code>data/</code> (raw data, which you
+        never edit), <code>analysis/</code> (your scripts and R Markdown) and <code>results/</code> (figures and tables).
+      </li>
+      <li><strong>Use RStudio Projects</strong> (<em>File → New Project…</em>). Opening the project sets R's working
+        directory to the project folder, so short paths like <code>"data/my_data.csv"</code> just work.</li>
+      <li><strong>Name files carefully</strong>: no spaces or special characters, lower case, and dates written as
+        <code>2026-11-28</code> so they sort in order. For example, <code>2026-11-28_growth_curve.csv</code>, not
+        <code>Growth Curve FINAL (2).csv</code>.</li>
+      <li><strong>Keep raw data raw.</strong> Clean it with code, not by hand in Excel, so every change is recorded.</li>
+      <li><strong>Back up and version your code</strong> with <a href="git.html">git and GitHub</a>.</li>
+    </ul>
+
+    <h2 id="help">7. Getting help</h2>
+    <p>Getting stuck is part of learning to code. Knowing how to get unstuck is a skill in its own right.</p>
+    <ol>
+      <li><strong>Read the error message</strong>, slowly. It usually says what went wrong and where. See
+        <a href="../R/programming/5_reading_errors/htmls/reading_errors.html">Reading error messages</a> (R) and the
+        <a href="../general/help/pdf/help.pdf">Getting help</a> terminal tutorial.</li>
+      <li><strong>Check the basics</strong>: typos, missing brackets or quotes, the wrong working directory, a file
+        name with different capitals.</li>
+      <li><strong>Look it up</strong>: check <a href="howto.html">How do I…?</a> and the <a href="glossary.html">glossary</a>,
+        then try a search engine. Paste the exact error message in quotes.</li>
+      <li><strong>Ask a person.</strong> Your lecturers and classmates are happy to help. To get a fast answer, include:
+        <ul>
+          <li>what you were trying to do</li>
+          <li>the exact code you ran, copied as text rather than a photo of your screen</li>
+          <li>the full error message</li>
+          <li>what you've already tried.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="callout tip">
+      <span class="callout-title">Using AI assistants</span>
+      <p>Chatbots can be good at explaining an error message or a line of code you don't understand. Use them
+        to <em>learn</em>, not to skip the learning. Always run and check what they suggest, never paste in
+        personal or sensitive data, and follow your module's rules on AI use in assessed work.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Presented by Max Carter-Brown &amp; Jason Hodgson, Anglia Ruskin University</p>
+    <p><a href="news.html">News</a> · <a href="https://github.com/ARU-life-sciences/bioinformatics">Source on GitHub</a> ·
+      Spotted a mistake? <a href="https://github.com/ARU-life-sciences/bioinformatics/issues">Tell us</a></p>
+  </footer>
+</body>
+
+</html>
