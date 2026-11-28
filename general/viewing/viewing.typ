@@ -88,8 +88,8 @@ specific text.
 #watchout(
   title: "The `seq` command",
   [
-    `seq` is an in built BASH command which print out sequences of numbers. In its
-    default form it will print 0 to whatever number you specify, on separate lines.
+    `seq` is a small program which prints out sequences of numbers. In its
+    default form it will print 1 to whatever number you specify, on separate lines.
   ],
 )
 
@@ -111,7 +111,7 @@ Press `q` to exit `less`.
 
 `head` and `tail` are commands that allow you to view the first or last few lines of a file, respectively.
 This is useful for quickly checking the contents of a file, without having to view the entire file.
-or example, to view the first 10 lines of a file:
+For example, to view the first 10 lines of a file:
 
 #shell(
   ```bash

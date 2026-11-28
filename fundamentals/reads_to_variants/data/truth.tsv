@@ -1,0 +1,11 @@
+CHROM	POS	REF	ALT	GENE	EFFECT	NOTE
+MN908947.3	241	C	T	5'UTR	non-coding	B.1 lineage marker
+MN908947.3	3037	C	T	ORF1ab	nsp3 F106F	synonymous; B.1
+MN908947.3	14408	C	T	ORF1ab	RdRp P323L	B.1 lineage marker
+MN908947.3	21764	ATACATG	A	S	H69_V70del	6 bp deletion; Alpha
+MN908947.3	22204	T	TGAGCCAGAA	S	ins214EPE	9 bp insertion; Omicron BA.1
+MN908947.3	23063	A	T	S	N501Y	Alpha, Beta, Gamma, Omicron
+MN908947.3	23403	A	G	S	D614G	spread worldwide in 2020
+MN908947.3	23604	C	A	S	P681H	Alpha, Omicron
+MN908947.3	27972	C	T	ORF8	Q27*	premature stop codon; Alpha
+MN908947.3	28881	G	A	N	R203K	B.1.1 (one of 3 adjacent changes)

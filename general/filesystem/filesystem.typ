@@ -40,7 +40,7 @@ live (Documents, Pictures, Downloads, etc).
 
 We were able to explore this file system using the `cd` and `ls` commands before. This is useful
 for exploring. But we have a powerful toolkit for creating, moving, renaming, and destroying
-files and directories too. The commands we will look look at are `mkdir` for making directories,
+files and directories too. The commands we will look at are `mkdir` for making directories,
 `touch` for creating files, `cp` for copying files or directories, `mv` for moving files or
 directories, and `rm` for removing files or directories.
 

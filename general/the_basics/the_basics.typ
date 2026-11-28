@@ -119,7 +119,8 @@ or using the `-h`/`--help` flag (e.g. `ls -h`/`ls --help`).
 
 #watchout(
   [If you run `ls` without any flags, it will just list items in the directory as described.
-    If you run `ls` with `--help` it will throw an error saying it is not an option. If you run
+    On a Mac, if you run `ls` with `--help` it will throw an error saying it is not an option
+    (on Linux and WSL it works). If you run
     `ls` with `-h`, it will make output human readable - not give you the help! In this case, use `man ls`. All of this to say
     that flags are not consistent across programs. But hopefully at least one of the three methods
     described will help. Or search the internet.],
@@ -239,10 +240,14 @@ this file in two ways:
 
 + Absolute path: `/Users/mc9148/Documents/my_file.txt`
   - this type of path starts from the root of the file system.
-+ Relative path: `~/Documents/my_file.txt`.
-  - we start from my home directory. The `~` is a symbol which represents the home directory.
-  - relative paths do not have to start from the home directory, they can start from anywhere
-  but the root - e.g. `../Documents/my_file.txt` would be a relative path to my file.
++ Relative path: `Documents/my_file.txt` (if I am in my home directory).
+  - a relative path starts from wherever you are now, so it does not start with `/`.
+  - relative paths can start from anywhere - e.g. from my `Desktop` folder,
+  `../Documents/my_file.txt` would be a relative path to my file (`..` means "the folder above").
+
+You will also see paths like `~/Documents/my_file.txt`. The `~` is a symbol which represents
+your home directory, so this is really a short way of writing the absolute path - it works
+from anywhere.
 
 We can use file paths to navigate the file system, and manipulate documents in one go.
 

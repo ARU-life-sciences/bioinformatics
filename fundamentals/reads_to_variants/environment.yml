@@ -1,0 +1,18 @@
+# Conda environment for "From reads to variants"
+#
+# Create it with:    conda env create -f environment.yml
+# Activate it with:  conda activate reads2variants
+#
+# Versions are pinned to the ones the tutorial was tested with, so
+# your output should match the output shown in the tutorial.
+name: reads2variants
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - seqkit=2.14
+  - fastp=1.4
+  - bwa=0.7.19
+  - minimap2=2.31
+  - samtools=1.25
+  - bcftools=1.25

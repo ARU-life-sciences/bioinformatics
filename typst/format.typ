@@ -95,6 +95,8 @@
   body,
 ) = {
   return block(
+    // keep question/warning/further-reading boxes on one page
+    breakable: false,
     fill: box-colors.at(color).fill,
     stroke: 2pt + box-colors.at(color).stroke,
     radius: radius,

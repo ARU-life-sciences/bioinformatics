@@ -1,0 +1,26 @@
+##gff-version 3
+##sequence-region MN908947.3 1 29903
+MN908947.3	GenBank	region	1	29903	.	+	.	ID=MN908947.3;Name=Wuhan-Hu-1;genome=genomic
+MN908947.3	GenBank	five_prime_UTR	1	265	.	+	.	ID=utr5;Name=5'UTR
+MN908947.3	GenBank	gene	266	21555	.	+	.	ID=gene-orf1ab;Name=orf1ab;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	266	13468	.	+	0	ID=cds-orf1ab;Parent=gene-orf1ab;Name=orf1ab;product=orf1ab polyprotein;Note=-1 ribosomal frameshift at 13468
+MN908947.3	GenBank	CDS	13468	21555	.	+	0	ID=cds-orf1ab;Parent=gene-orf1ab;Name=orf1ab;product=orf1ab polyprotein;Note=-1 ribosomal frameshift at 13468
+MN908947.3	GenBank	gene	21563	25384	.	+	.	ID=gene-S;Name=S;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	21563	25384	.	+	0	ID=cds-S;Parent=gene-S;Name=S;product=surface glycoprotein
+MN908947.3	GenBank	gene	25393	26220	.	+	.	ID=gene-ORF3a;Name=ORF3a;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	25393	26220	.	+	0	ID=cds-ORF3a;Parent=gene-ORF3a;Name=ORF3a;product=ORF3a protein
+MN908947.3	GenBank	gene	26245	26472	.	+	.	ID=gene-E;Name=E;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	26245	26472	.	+	0	ID=cds-E;Parent=gene-E;Name=E;product=envelope protein
+MN908947.3	GenBank	gene	26523	27191	.	+	.	ID=gene-M;Name=M;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	26523	27191	.	+	0	ID=cds-M;Parent=gene-M;Name=M;product=membrane glycoprotein
+MN908947.3	GenBank	gene	27202	27387	.	+	.	ID=gene-ORF6;Name=ORF6;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	27202	27387	.	+	0	ID=cds-ORF6;Parent=gene-ORF6;Name=ORF6;product=ORF6 protein
+MN908947.3	GenBank	gene	27394	27759	.	+	.	ID=gene-ORF7a;Name=ORF7a;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	27394	27759	.	+	0	ID=cds-ORF7a;Parent=gene-ORF7a;Name=ORF7a;product=ORF7a protein
+MN908947.3	GenBank	gene	27894	28259	.	+	.	ID=gene-ORF8;Name=ORF8;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	27894	28259	.	+	0	ID=cds-ORF8;Parent=gene-ORF8;Name=ORF8;product=ORF8 protein
+MN908947.3	GenBank	gene	28274	29533	.	+	.	ID=gene-N;Name=N;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	28274	29533	.	+	0	ID=cds-N;Parent=gene-N;Name=N;product=nucleocapsid phosphoprotein
+MN908947.3	GenBank	gene	29558	29674	.	+	.	ID=gene-ORF10;Name=ORF10;gene_biotype=protein_coding
+MN908947.3	GenBank	CDS	29558	29674	.	+	0	ID=cds-ORF10;Parent=gene-ORF10;Name=ORF10;product=ORF10 protein
+MN908947.3	GenBank	three_prime_UTR	29675	29903	.	+	.	ID=utr3;Name=3'UTR

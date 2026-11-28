@@ -1,0 +1,18 @@
+##fileformat=VCFv4.2
+##source=make_data.py (simulated example data)
+##reference=reference.fasta
+##contig=<ID=MN908947.3,length=29903>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total read depth at the site">
+##INFO=<ID=TYPE,Number=A,Type=String,Description="Type of variant: snp or del">
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=LowQual,Description="QUAL below 30 or read depth below 5">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Read depth for the REF and ALT alleles">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	sample1
+MN908947.3	28227	.	C	T	49.5	LowQual	DP=2;TYPE=snp	GT:DP:AD	1:2:0,2
+MN908947.3	28311	.	C	T	225	PASS	DP=11;TYPE=snp	GT:DP:AD	1:11:0,11
+MN908947.3	28363	.	AGAACGCAGT	A	225	PASS	DP=13;TYPE=del	GT:DP:AD	1:13:0,13
+MN908947.3	28881	.	G	A	211.6	PASS	DP=6;TYPE=snp	GT:DP:AD	1:6:0,6
+MN908947.3	28882	.	G	A	195.6	PASS	DP=6;TYPE=snp	GT:DP:AD	1:6:0,6
+MN908947.3	28883	.	G	C	203.6	PASS	DP=6;TYPE=snp	GT:DP:AD	1:6:0,6

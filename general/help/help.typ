@@ -14,6 +14,14 @@
 
 #show: doc => formatter(doc)
 
+= Outcomes
+
+#text(weight: "bold")[By the end of this document, you should be able to]:
+
++ Explain why knowing how to get help is an essential skill
++ Read a manual page with `man`, including its synopsis, description and examples sections
++ Get quick help on a command with `-h` or `--help`
+
 = Introduction
 
 == Why get help?

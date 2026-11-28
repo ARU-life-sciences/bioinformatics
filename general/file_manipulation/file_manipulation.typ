@@ -163,7 +163,7 @@ First, let's add a few more sequences to `example.fasta` so we have some meaning
   [Adding a few more sequences],
 )
 
-You can see that we added extra 'q4' sequences with the same sequence.
+You can see that we added extra `seq4` records with the same sequence.
 
 Now we are going to find and quantify repeated sequences. This is a useful task if you are trying to clean up a
 file before analysis. To do this, we will use the `sort` and `uniq` commands.
@@ -195,17 +195,17 @@ This seemingly simple task is actually a bit more complex than it first appears.
 that the following explanation might be a bit more complex than the other commands we have used.
 
 Finding the total sequence length in a fasta file is a more complex problem. This is because
-a fasta file can contain sequences that are split over multiple lines. If the fasta file is a
-single line *_and a single record_*, we can use:
+a fasta file can contain sequences that are split over multiple lines. A first attempt is to remove
+the header lines and count the characters that are left:
 
 #shell(
   ```bash
     # remove headers          and count characters
     grep -v ">" example.fasta | wc -m
   ```,
-  [The simplest case],
+  [A first attempt - the answer is too big!],
 )
-Otherwise things get a bit more complicated. This is because `wc` will count the number of characters
+But this overcounts. This is because `wc` will count the number of characters
 in the file, but this will include the new line characters (yes, new lines themselves are characters, defined by `\n`). So we need to remove these before counting
 the characters. We can do this with `tr`, which is a kind of text replacer.
 
@@ -222,7 +222,7 @@ gets even harder.
 
 #question(
   [
-    + Can you explain why then problem of counting bases per record is non-trivial?
+    + Can you explain why the problem of counting bases per record is non-trivial?
     + Can you write a non-code explanation of how you might approach the problem?
   ],
   title: [Question time],

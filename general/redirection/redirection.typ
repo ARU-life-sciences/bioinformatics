@@ -49,7 +49,10 @@ STDERR is also usually the screen - the command sends its error messages to the 
   [Printing "ls: /nonexistent: No such file or directory" to STDERR],
 )
 
-Such usage of STDERR is usually accompanied by an error code (in this case, the error code is 1). This can be useful for scripting, as you can check the error code to see if the command was successful or not.
+(That is the Mac wording; on Linux and WSL you will see `ls: cannot access '/nonexistent': No such file or directory`.)
+
+Such usage of STDERR is usually accompanied by an error code - a number that is not 0 (here it is 1
+on a Mac and 2 on Linux; check with `echo $?` straight after the command). This can be useful for scripting, as you can check the error code to see if the command was successful or not.
 
 STDIN is usually the keyboard - you are sending characters from the keyboard to the terminal or command.
 STDIN can also be a file or another command's output - we will see this later when using pipes.
