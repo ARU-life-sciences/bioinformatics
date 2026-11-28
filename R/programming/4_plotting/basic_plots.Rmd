@@ -18,12 +18,9 @@ barley <- read.csv(barley_url)
 
 ## Plotting in R
 
-One of the great strengths of R are its plotting abilities. Here we run through
-**base R** plotting. Base plots are excellent for quick exploratory work — the
-code is very terse — and with some effort they can produce publication-quality
-figures.
+One of the great strengths of R are its plotting abilities. Here we run through **base R** plotting. Base plots are excellent for quick exploratory work — the code is very terse — and with some effort they can produce publication-quality figures.
 
----
+------------------------------------------------------------------------
 
 ## Plotting vectors (1D data)
 
@@ -39,8 +36,7 @@ plot(`Random values (0-1000)`, type = "l")
 
 ### Histograms
 
-Histograms show the frequency distribution of a numeric variable — very useful
-for assessing whether data are approximately normal.
+Histograms show the frequency distribution of a numeric variable — very useful for assessing whether data are approximately normal.
 
 ```{r demo-hist, echo=TRUE}
 # 600 random normal values
@@ -88,7 +84,7 @@ quiz(
 )
 ```
 
----
+------------------------------------------------------------------------
 
 ## Bivariate data
 
@@ -141,8 +137,7 @@ plot(
 
 ### Bar plots (categorical data)
 
-Bar plots are used when one variable is categorical. Here we tabulate letter
-frequencies:
+Bar plots are used when one variable is categorical. Here we tabulate letter frequencies:
 
 ```{r demo-barplot, echo=TRUE}
 freq_letters <- function(text) {
@@ -161,8 +156,7 @@ barplot(Frequency ~ Letter, freq_data)
 
 ### Box plots (grouped data)
 
-Box plots summarise a continuous variable across groups — excellent for
-comparing distributions.
+Box plots summarise a continuous variable across groups — excellent for comparing distributions.
 
 ```{r demo-boxplot, echo=TRUE}
 barley_url <- "https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/programming/2_working_with_dataframes/data/barley.csv"
@@ -236,6 +230,4 @@ quiz(
 
 ## Next steps
 
-Base R plots are great for exploration. In the next module (**Advanced Plots**)
-we will look at **ggplot2**, which produces more polished, publication-ready
-figures with a consistent and elegant syntax.
+Base R plots are great for exploration. In the next module (**Advanced Plots**) we will look at **ggplot2**, which produces more polished, publication-ready figures with a consistent and elegant syntax.

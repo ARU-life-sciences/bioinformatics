@@ -1,7 +1,7 @@
 ---
-title: "Week 5 Error and Confidence Intervals"
-author: "Jason Hodgson"
-date: '2024-02-12'
+title: "Standard Error and Confidence Intervals"
+author: "Jason Hodgson and Max Carter-Brown"
+date: "2026-03-19"
 output: word_document
 ---
 
@@ -9,358 +9,204 @@ output: word_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# Necessary libraries
-
-In this tutorial we will use: dplyr, and kableExtra. Run the following code to be sure you have the necessary dependencies installed.
-
-```{r}
-
-# Check if dplyr is installed
-if (!requireNamespace("dplyr", quietly = TRUE)) {
-  # If not installed, install dplyr
-  install.packages("dplyr")
-}
-
-# Check if kableExtra is installed
-if (!requireNamespace("kableExtra", quietly = TRUE)) {
-  # If not installed, install kableExtra
-  install.packages("kableExtra")
-}
-
-# Load the installed packages
+```{r libraries, message=FALSE, warning=FALSE}
 library(dplyr)
 library(kableExtra)
-
 ```
 
-# Setting the working directory
-
-This tutorial assumes that you have created a folder called "**week_5_error_confidence_intervals**" within your "**PfR_stats_portfolio**" folder, and have created "**data**" and "**analysis**" folders inside "**week_5_error_confidence_intervals**". Save the class data file "**form-1\_\_anthropometrics.csv**" in the "**data**" folder, and save this **.Rmd** file in the "**analysis**" folder. Once you have set everything up, set the working directory to "**week_5_error_confidence_intervals**", by choosing "**Session -\> Set Working Directory -\> Choose Directory".**
-
-Check that your working directory is set correctly using the **getwd()** function. You should see the full file path of your working directory.
-
-```{r}
-# check working directory
-getwd()
-```
-
-# Loading the data
-
-For this tutorial we will be continuing with the class physiology data. Begin by loading the data into a data frame.
-
-```{r}
-# load the data from the .csv file
-d <- read.csv(file="../data/form-1__anthropometrics.csv", header=TRUE)
-
-# check the dimensions of the data frame
+```{r load-data}
+d <- read.csv(
+  "https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/statistics/data/form-1__anthropometrics.csv",
+  header = TRUE
+)
 dim(d)
 ```
 
-# Functions used in this tutorial
+# The Standard Error of the Mean
 
-`getwd()`
+Almost always we cannot sample every individual or value in a population. We must measure a **random sample**. If done correctly, this can reliably represent the whole population. When we measure a sample, we want to know how close the **sample mean** is to the **true** **population mean**. The Standard Error of the Mean (SEM) quantifies this uncertainty.
 
-`read.csv()`
+$$SEM = \frac{s}{\sqrt{n-1}}$$
 
-`dim()`
+where $s$ is the sample standard deviation and $n$ is the sample size. Notice that SEM *decreases* as $n$ increases — larger samples give more precise estimates.
 
-`mean()`
+## Calculating the SEM
 
-`sd()`
+```{r sem-by-hand}
+mean_height <- mean(d$X5_Height_in_cm, na.rm = TRUE)
+sd_height   <- sd(d$X5_Height_in_cm,   na.rm = TRUE)
+n_height    <- length(na.omit(d$X5_Height_in_cm)) - 1
 
-`sqrt()`
-
-`cat()`
-
-`is.integer()`
-
-`is.numeric()`
-
-`summarise()`
-
-`t()`
-
-`kable()`
-
-# Calculating the Standard Error of the Mean
-
-Then suppose you are interested in understanding the relationship between height, and sex in the British public. Ideally you would measure every single person in the UK for height and sex, and if you did so you would be able to know with certainty what this relationship is. You could describe the *true* difference and similarity in height between the sexes in people living in the UK. However, it is not practical to measure the entire population. Instead we can measure a *sample* of the population, and if our *sample* is drawn randomly from the population, then the sample The mean of a set of measurements or data points is an important descriptive statistic because it gives you as sense of the middle of the range of values. In statistics we assume that the sample mean from your data is an estimate of the true population that you are interested in
-
-Error of the mean describes how close your sample mean is to the true population mean. In scientific statistical analysis we are trying to infer the value of an unmeasurable quantity (the true population mean), from a measurable quantity (the sample mean). The SEM allows us to understand how close we can expect our measured value to be to the true value. The population SEM is given by the following formula:
-
-$$
-SEM = \frac{s}{\sqrt{n}}
-$$
-
-Where $s$ is the standard deviation, and $n$ is the sample size. However, our measured SEM will depend on the sample size, and we need to correct for this. The following formula gives the sample SEM.
-
-$$
-SEM = \frac{s}{\sqrt{n-1}}
-$$
-
-### Calculate the standard error of the mean height
-
-There is not a built in R function to calculate the SEM, probably because the SEM formula is rather straightforward, and there are functions to calculate each parameter of the formula. We will first calculate each mean, standard deviation, and sample size and then use these to calculate the SEM.
-
-```{r}
-# first calculate the mean. This is not necessary for the SEM calculation but you will want to report the mean with the SEM
-# NOTE: it is a good idea to always use na.rm=TRUE to make sure missing values are not included in the calculation
-mean_height <- mean(d$X5_Height_in_cm, na.rm=TRUE)
-
-#next calculate the standard deviation, again using na.rm=TRUE
-sd_height <- sd(d$X5_Height_in_cm, na.rm=TRUE)
-
-# next calculate the sample size. To do so we will use two functions: length() and na.omit(). The length() function returns the length of a vector, and the na.omit() function removes missing values from a vector
-n_height <- length(na.omit(d$X5_Height_in_cm)) - 1
-
-# now we can calculate the SEM
-sem_height <- sd_height / sqrt(n_height)
-
-# the values are each saved as objects. You can report them to the final Rmd file like this
-cat("mean height =", mean_height, "SEM =", sem_height)
+sem_height  <- sd_height / sqrt(n_height)
+cat("Mean height =", round(mean_height, 2), "cm, SEM =", round(sem_height, 2), "cm\n")
 ```
 
-### Writing a function to calculate the standard error of the mean
+## A reusable SEM function
 
-You will notice in the example above that a lot of steps went into calculating the SEM, and each step required the same input variable: the column of heights from the data frame. For simple tasks like this that you have to repeat over and over, it is useful to define a function to simplify things. In the example below we first define a function to calculate SEM and then apply the function to the height data.
+R does not have an 'in-built' standard error of the mean function, so we provide one below. Do not worry about being able to write functions like this yet. But note how there's some logic flow (`if`..`else`) and we have essentially wrapped the formula above (`sd(x) / sqrt(length(x) - 1)`) inside the function.
 
-```{r}
-#define the SEM function for a vector of values x
+```{r sem-function}
 get_sem <- function(x) {
-  # calculate sd
-  sd <- sd(x, na.rm=TRUE)
-  
-  # calculate the number of observations (n); ignoring any missing values
-  n <- length(na.omit(x)) - 1
-  
-  # calculate SEM
-  sem <- sd / sqrt(n)
-  
-  # return SEM to the user
-  return(sem)
+  if (!(is.numeric(x) || is.integer(x)))
+    stop("expecting an object of class \"numeric\" or class \"integer\"\n")
+  # remove NA's from any input!
+  sd(x, na.rm = TRUE) / sqrt(length(na.omit(x)) - 1)
 }
 
-# test the function for height
-sem_height_2 <- get_sem(d$X5_Height_in_cm)
-
-# print a report
-cat("height SEM =", sem_height_2)
-
+# test it
+get_sem(d$X5_Height_in_cm)
+get_sem(d$X6_Weight_in_kg)
 ```
 
-Once you have defined the function it is now easy to apply it to any numeric column in the data frame, or indeed any vector. Let's try it with a few more columns in the data frame:
+# Confidence Intervals
 
-```{r}
-# weight
-sem_weight <- get_sem(d$X6_Weight_in_kg)
+A **95% confidence interval** is constructed so that, **if we repeated our study many times**, 95% of the intervals we built would contain the true population mean.
 
-# report the results to the document
-cat("weight SEM =", sem_weight, "\n")
+> **Common misconception:** A 95% CI does *not* mean "there is a 95% probability the true mean is in this interval." The true mean is fixed — it is either in the interval or it isn't. The 95% refers to the long-run behaviour of the *method*, not any single interval.
 
-# age
-sem_age <- get_sem(d$X4_Age_in_years)
+$$ME = z^* \times SEM \qquad CI = \bar{x} \pm ME$$
 
-# report the results
-cat("age SEM =", sem_age, "\n")
+| Confidence level | $z^*$ |
+|------------------|-------|
+| 95%              | 1.96  |
+| 99%              | 2.58  |
 
-# what happens when we try to get the SEM of a column that is categorical data like sex?
-sem_sex <- get_sem(d$X3_Gender)
+> $z*$ is a constant multiplier describing the number of standard deviations are needed to get a certain confidence level interval.
 
-# report the results
-cat("sex SEM =", sem_sex, "\n")
+$$
+ME 
+$$ is the 'margin of error', half of the confidence interval.
+
+```{r ci-by-hand}
+height_me       <- get_sem(d$X5_Height_in_cm) * 1.96
+height_ci_lower <- mean(d$X5_Height_in_cm, na.rm = TRUE) - height_me
+height_ci_upper <- mean(d$X5_Height_in_cm, na.rm = TRUE) + height_me
+cat("Height 95% CI:", round(height_ci_lower, 2), "to", round(height_ci_upper, 2), "cm\n")
 ```
 
-Note in this the last example our function tries to perform a standard deviation calculation on the column, whether the column is numerical or categorical. Taking the standard deviation of a categorical variable does not make sense, and consequently it produces the "**Warning: NAs introduced by coercion**" output, and the final SEM value it returns is also **NA**. This is not an ideal behaviour. We want our function to first check if the variable is a numerical, and only return a SEM if it is. Let's update the function to first check if the column is numbers.
+## A reusable CI function
 
-```{r}
-#define the SEM function for a vector of values x
-get_sem <- function(x) {
-  
-  # check that the argument passed to "x" is numbers
-  if (!(is.numeric(x) || is.integer(x))) {
+```{r ci-function}
+get_CI <- function(x, range = "CI95") {
+  if (!(is.numeric(x) || is.integer(x)))
     stop("expecting an object of class \"numeric\" or class \"integer\"\n")
-  } 
-  
-  # calculate sd
-  sd <- sd(x, na.rm=TRUE)
-  
-  # calculate n
-  n <- length(na.omit(x)) - 1
-  
-  # calculate SEM
-  sem <- sd / sqrt(n)
-  
-  # return SEM to the user
-  return(sem)
-}
+  if (!(range %in% c("CI95", "CI99")))
+    stop("range must be either CI95 or CI99")
 
-```
-
-Try testing the updated function by copying and pasting the following commands into the console:
-
--   `get_sem(d$X3_Gender)`
-
--   `get_sem(d$X5_Height_in_cm)`
-
-You should get an error message for the categorical variable, and a number for the numeric variable. This is the functionality that we want.
-
-# Calculating confidence intervals
-
-### Confidence interval description
-
-Confidence intervals (CI) describe the range of values that has a given percent chance of containing the true value of your summary statistic (e.g. mean). Usually, 95% or 99% CI are used. To calculate a given CI you first need to calculate the margin of error (ME)
-
-$$
-ME = z* \times SEM
-$$
-
-where $z*$ is a constant that describes the number of standard deviations required to contain a given percentage of values from a normal distribution. The values of $z*$ that we will be using are as follows:
-
-$$
-CI_{(95\%)}: z* = 1.96
-$$
-
-$$
-CI_{(99\%)}: z* = 2.58
-$$
-
-We can then calculate the CI by adding and subtracting the ME from the sample mean:
-
-$$
-CI = \overline{x} \pm ME
-$$
-
-### Calculating confidence intervals in R
-
-We will start by calculating a confidence interval "by hand". Let's calculate the 95% CI of height in our data.
-
-```{r}
-# first calculate the SEM using the previously defined SEM function
-height_sem <- get_sem(d$X5_Height_in_cm)
-
-# second calculate the Margin of Error
-height_me <- height_sem * 1.96
-
-# third, calculate the mean
-height_mean <- mean(d$X5_Height_in_cm, na.rm=TRUE)
-
-# fourth, calculate the lower bound of the CI
-height_ci_lower <- height_mean - height_me
-
-# fifth, calculate the upper bound of the CI
-height_ci_upper <- height_mean + height_me
-
-# finally, combine into a CI
-height_ci <- c(height_ci_lower, height_ci_upper)
-
-cat("height 95% confidence interval:", height_ci)
-```
-
-### Confidence Interval function
-
-As with the SEM calculations, it is often more efficient to write repeated calculations as functions.
-
-```{r}
-get_CI <- function(x, range="CI95") {
-  
-  # check that the argument passed to "x" is numbers
-  if (!(is.numeric(x) || is.integer(x))) {
-    stop("expecting an object of class \"numeric\" or class \"integer\"\n")
-  } 
-  
-  # check that the range is either 95% or 99%
-  allowed <- c("CI95", "CI99")
-  if (!(range %in% allowed)) {
-    stop("The CI range must be either CI95 or CI99")
-  }
-  
-  # define z* value
-  z <- list(CI95=1.96, CI99=2.58)
-  
-  #calculate margin of error
+  z  <- list(CI95 = 1.96, CI99 = 2.58)
   me <- get_sem(x) * z[[range]]
-  
-  # calculate CI
-  lower <- mean(x, na.rm=TRUE) - me 
-  upper <- mean(x, na.rm=TRUE) + me
-  CI <- c(lower, upper)
-  
-  return(CI)
-  
+  c(lower = mean(x, na.rm = TRUE) - me,
+    upper = mean(x, na.rm = TRUE) + me)
 }
 
-# check it for height
-
-height_ci_95 <- get_CI(d$X5_Height_in_cm, range="CI95")
-cat("height 95% CI:", height_ci_95, "\n")
-
-height_ci_99 <- get_CI(d$X5_Height_in_cm, range="CI99")
-cat("height 99% CI:", height_ci_99, "\n")
-
+get_CI(d$X5_Height_in_cm, "CI95")
+get_CI(d$X5_Height_in_cm, "CI99")
 ```
 
-# Creating informative tables
+Notice that the 99% CI is **wider** than the 95% CI. Greater confidence requires a wider net.
 
-SEM and CI are useful for describing how confident you are in your summary statistics. It is often useful to create informative tables that describe your measured variables in terms of the mean, SD, SEM, and CI. The "dplyr" R library is very useful for this.
+# Simulation: what a confidence interval actually means
 
-```{r}
+This is the most important thing to understand about CIs. Run the simulation and look at the plot carefully. How many replicates of this study contain the true mean in their confidence interval?
 
-# create summary table for height and weight
+```{r sim-ci}
+set.seed(42)
+true_mean <- 168   # hypothetical true population mean height (cm)
+true_sd   <- 10
+n         <- 30    # sample size per study
+n_sims    <- 100   # number of studies
+
+# run 100 simulated studies, build a 95% CI for each
+results <- replicate(n_sims, {
+  s    <- rnorm(n, mean = true_mean, sd = true_sd)
+  sem  <- sd(s) / sqrt(length(s) - 1)
+  me   <- 1.96 * sem
+  c(mean = mean(s), lower = mean(s) - me, upper = mean(s) + me)
+})
+
+results      <- as.data.frame(t(results))
+results$id   <- 1:n_sims
+results$contains_true <- results$lower <= true_mean & results$upper >= true_mean
+
+# how many contain the true mean?
+cat(sum(results$contains_true), "out of", n_sims,
+    "CIs contain the true mean.\n")
+
+# plot them
+library(ggplot2)
+ggplot(results, aes(x = id, y = mean,
+                    ymin = lower, ymax = upper,
+                    colour = contains_true)) +
+  geom_pointrange(size = 0.3) +
+  geom_hline(yintercept = true_mean, linetype = "dashed") +
+  scale_colour_manual(values = c("FALSE" = "tomato", "TRUE" = "steelblue"),
+                      labels = c("Misses true mean", "Contains true mean")) +
+  coord_flip() +
+  labs(title = "100 simulated 95% confidence intervals",
+       x = "Simulated study", y = "Estimated mean (cm)", colour = NULL) +
+  theme_bw()
+```
+
+The red intervals missed the true mean (dashed line). Out of 100 studies, approximately 5 should miss — that is what "95% confidence" means.
+
+# Creating summary tables
+
+SEM's and CI's are very useful to describe your data. Use them whenever appropriate.
+
+```{r summary-table}
 summary_table <- d |>
   summarise(
-    Mean_height = mean(X5_Height_in_cm),
-    SD_height = sd(X5_Height_in_cm),
-    SEM_height = get_sem(X5_Height_in_cm),
-    CI95_height_lower = get_CI(X5_Height_in_cm)[[1]],
-    CI95_height_upper = get_CI(X5_Height_in_cm)[[2]],
-    
-    Mean_weight = mean(X6_Weight_in_kg),
-    SD_weight = sd(X6_Weight_in_kg),
-    SEM_weight = get_sem(X6_Weight_in_kg),
-    CI95_weight_lower = get_CI(X6_Weight_in_kg)[[1]],
-    CI95_weight_upper = get_CI(X6_Weight_in_kg)[[2]],
+    Mean_height      = mean(X5_Height_in_cm,      na.rm = TRUE),
+    SD_height        = sd(X5_Height_in_cm,        na.rm = TRUE),
+    SEM_height       = get_sem(X5_Height_in_cm),
+    CI95_lower       = get_CI(X5_Height_in_cm)["lower"],
+    CI95_upper       = get_CI(X5_Height_in_cm)["upper"],
+    Mean_weight      = mean(X6_Weight_in_kg,      na.rm = TRUE),
+    SD_weight        = sd(X6_Weight_in_kg,        na.rm = TRUE),
+    SEM_weight       = get_sem(X6_Weight_in_kg),
+    CI95_lower_wt    = get_CI(X6_Weight_in_kg)["lower"],
+    CI95_upper_wt    = get_CI(X6_Weight_in_kg)["upper"]
   )
 
-
-# print a pretty formatted table. I will rotate the table so it fits on the page using t()
-
-# Print a pretty table using kableExtra
-kable(t(summary_table))
-
+kable(t(summary_table), digits = 2)
 ```
 
-# Exercise
+------------------------------------------------------------------------
 
-Use the example code above to answer the following questions. To do so edit this R Markdown document. Insert an R code block after each question, and insert your code to answer the question. Make sure your code works and produces the expected outcome by executing your code.
+# Exercises
 
-## Question 1. Calculate and report the mean and SEM of age "by hand".
+## Question 1. Calculate and report the mean and SEM of age (`X4_Age_in_years`) "by hand".
 
-Insert your R block here:
+*Insert R block here*
 
-## Question 2. Calculate and report the mean and SEM for age, body temperature, and heart rate using the get_sem() function.
+## Question 2. Use `get_sem()` to report the SEM of age, body temperature (`X13_Body_temp_celsius`), and heart rate (`X19_Heart_rate_bpm_me`).
 
-Insert your R block here:
+*Insert R block here*
 
 ## Question 3. Calculate and report the 99% CI of age "by hand".
 
-Insert your R block here:
+*Insert R block here*
 
-## Question 4. Calculate and report the 99% CI of age, body temperature, and heart rate using the get_CI() function.
+## Question 4. Use `get_CI()` to report the 99% CI of age, body temperature, and heart rate.
 
-Insert your R block here:
+*Insert R block here*
 
-## Question 5. Create and report a summary table describing the mean, SD, SEM and 99% CI of age, body temperature, and heart rate.
+## Question 5. Create a summary table of mean, SD, SEM, and 99% CI for age, body temperature, and heart rate.
 
-Insert your R block here:
+*Insert R block here*
 
-## Challenge Question 6. Create a new column in the data frame called BMI, and then report the mean and 99% CI
+## Question 6. Report the results for heart rate in a sentence using this template:
 
-To do this you will have to look up the formula for BMI. You will also have to create a new column in the data frame by applying the BMI formula to the height and weight columns. Ask chatGPT for help if you get stuck.
+> *"Mean resting heart rate was \_\_\_ bpm (SD = **, 95% CI:*** to ***, n =*** )."
 
-Insert your R block here:
+*Write your sentence here*
 
-## Challenge Question 7. Write a function to calculate the population SEM that uses the $\sqrt{n}$ . Demonstrate your function.
+## Challenge Question 7. Create a new `BMI` column and report its mean and 99% CI.
 
-You should be able to edit the existing get_sem() function for this.
+BMI = weight (kg) / height (m)²
 
-Insert your R block here:
+*Insert R block here*
+
+## Challenge Question 8. Write a function to calculate the **population** SEM using $\sqrt{n}$ (not $\sqrt{n-1}$). How different is the result for height?
+
+*Insert R block here*

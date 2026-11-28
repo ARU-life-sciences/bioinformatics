@@ -1,7 +1,7 @@
 ---
-title: "Week 6 Chi Squared test"
-author: "Jason Hodgson"
-date: '2024-02-21'
+title: "Chi-Squared Test"
+author: "Jason Hodgson and Max Carter-Brown"
+date: "2026-03-19"
 output: word_document
 ---
 
@@ -9,328 +9,202 @@ output: word_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# Necessary libraries
-
-In this tutorial we will use: ggplot2, and kableExtra. Run the following code to be sure you have the necessary dependencies installed.
-
-```{r}
-# Check if ggplot2 is installed
-if (!requireNamespace("ggplot2", quietly = TRUE)) {
-  # If not installed, install ggplot2
-  install.packages("ggplot2")
-}
-
-# Check if kableExtra is installed
-if (!requireNamespace("kableExtra", quietly = TRUE)) {
-  # If not installed, install kableExtra
-  install.packages("kableExtra")
-}
-
-# Load the installed packages
+```{r libraries, message=FALSE, warning=FALSE}
 library(ggplot2)
-library(kableExtra)
-
+library(lsr)
 ```
 
-# Setting the working directory
-
-This tutorial assumes that you have created a folder called "**week_6_chi_squared**" within your "**PfR_stats_portfolio**" folder, and have created "**data**" and "**analysis**" folders inside "**week_6_chi_squared**". Save the class data file "**form-1\_\_anthropometrics.csv**" in the "**data**" folder, and save this .Rmd file in the "**analysis**" folder. Once you have set everything up, set the working directory to "**week_6_chi_squared**", by choosing "**Session -\> Set Working Directory -\> Choose Directory**".
-
-Check that your working directory is set correctly using the `getwd()` function. You should see the full file path of your working directory.
-
-```{r}
-# check your working directory
-getwd()
-```
-
-# Loading the data
-
-```{r}
-# load the data from the .csv file
-d <- read.csv(file="../data/form-1__anthropometrics.csv", header=TRUE, stringsAsFactors = TRUE)
-
-# check the dimensions of the data frame
+```{r load-data}
+d <- read.csv(
+  "https://raw.githubusercontent.com/ARU-life-sciences/bioinformatics/main/R/statistics/data/form-1__anthropometrics.csv",
+  header = TRUE, stringsAsFactors = TRUE
+)
 dim(d)
-
-# check the column names of the data frame
 names(d)
 ```
 
-# Functions used in this tutorial
-
-`getwd()`
-
-`read.csv()`
-
-`dim()`
-
-`names()`
-
-`class()`
-
-`levels()`
-
-`as.factor()`
-
-`as.character()`
-
-`as.integer()`
-
-`as.numeric()`
-
-`table()`
-
-`kableExtra::kable()`
-
-`plot()`
-
-`ggplot2::geom_bar()`
-
-`chisq.test()`
-
-`fisher.test()`
-
 # Working with categorical data
 
-It is often the case that the data you collect will be in the form of words rather than numbers. For example, things like ***sex**; male, female*, ***cancer**;* *positive*, *negative*, or even things like ***size;** small, medium, large*. Data of this type are categorical variables. Categorical variables can be either nominal, or ordinal, with the difference being that ordinal variables are ordered, while nominal variables have no defined relationship between the various levels. The levels are the types of values that a categorical variable can take. For example, the levels of a "sex" variable are "female" and "male".
+Categorical variables store words rather than numbers — things like sex (male/female), smoking status (yes/no), or blood group (A/B/AB/O). They can be **nominal** (no order) or **ordinal** (ordered, e.g. small/medium/large).
 
-## Checking the class of categorical variables
+In R, work with categorical data as `factor`. Factor columns have **levels** — the set of possible values.
 
-When you read a data table into R and save it as a data frame, R will assign a `class()` to each column of the data frame. The `read.csv()` function defaults to making all columns that contain letters of `class()` "character". You can change this behaviour by adding the `stringsAsFactors=TRUE` argument to the `read.csv()` command. This will make all columns that contain words of `class()` "factor". Notice that `stringsAsFactors=TRUE` was added to the `read.csv()` command that read in the data above. It is best to work with categorical data as `class()` "factor" in R. Factor data has `levels()` associated with it. The `levels()` are the possible states that the variable can take.
-
-```{r}
-# check the class of the sex variable
+```{r check-factors}
 class(d$X3_Gender)
-
-# check the levels of the sex variable
 levels(d$X3_Gender)
 ```
 
-## Changing the class of a variable
-
-It may sometimes be the case that you have recorded categorical data as numbers. For example, someone might record "sex" data as 0, or 1, with female=0, and male=1. In this case, R will likely interpret the column as `class()` "numeric", or `class()` "integer". You can change the class() of a variable using one of the following: `as.factor()`, `as.character()`, `as.integer()`, or `as.numeric()`.
-
-```{r}
-# check the class of the data variable
-class(d$X2_Date)
-
-# make it character data
+```{r convert-date}
+# Convert date back to character (it was read as factor)
 d$X2_Date <- as.character(d$X2_Date)
-
-# check the class again
 class(d$X2_Date)
-
 ```
 
-# Making tables of categorical variables
+# Making tables
 
-It is generally the case that the best way to display categorical data is in summary tables. A summary table of categorical data reports the number of observations of each level of the variable. The `table()` function makes computing summary tables very easy.
+These are tables of the number of observations at each level of the category. We can have single variable tables.
 
-### Making a table of a single categorical variable
-
-```{r}
-
-# table of a single categorical variable: sex
+```{r table-single}
 table(d$X3_Gender)
 ```
 
-### Making a table of two categorical variables
+Or two factor tables, both are known as 'contingency tables'.
 
-It is common to want to make a table of two categorical variables. This is sometimes known as a cross table, and will give the number of observations for each combination of the two variables.
-
-```{r}
-# table of two categorical variables: sex X smoker
+```{r table-cross}
 table(d$X3_Gender, d$X8_Smoker)
-
-
 ```
 
-### Making a nicely formatted table for display
+# Visualising categorical data
 
-If you want to create a nicely formatted table for display when knitting your .Rmd to a Word document, you can use the `kable()` function.
+## Bar plot — single variable
 
-```{r}
-my_table <- table(d$X3_Gender, d$X8_Smoker)
-kable(my_table)
+```{r bar-single}
+ggplot(data = d, aes(x = X3_Gender)) +
+  geom_bar(fill = "steelblue") +
+  xlab("Sex") + theme_bw()
 ```
 
-# Visualising categorical variables graphically
+## Stacked bar plot — two variables
 
-In addition to a table, you might want to also graphically display categorical data. There are a few graph styles to choose from when plotting categorical data.
-
-## Base R square plot
-
-This is plot that I am calling the base R square plot (for lack of a better name) is probably the simplest plot to make, however it is also not particularly informative. The plot represents each combination of the variable levels as a square that is proportional in size to the number of observations. In most cases these data would probably be better represented by the summary table.
-
-```{r}
-plot(table(d$X3_Gender, d$X8_Smoker))
-```
-
-## Bar plots
-
-Bar plots can be used to represent categorical data. Bar plots are very commonly used to show the frequency of observations of each level a categorical variable. You can use the `geom_bar()` function from the `ggplot2` package to create nice barplots.
-
-### Bar plots of a single variable
-
-```{r}
-# create a barplot of sex
-P1 <- ggplot(data=d, aes(x=X3_Gender)) + 
-  geom_bar() + 
-  theme_bw() +
-  xlab("Sex")
-
-# print the plot
-P1
-
-```
-
-### Bar plots of two categorical variables
-
-There are a few ways you can choose to represent two different variables in a bar chart.
-
-#### Stacked bar plot
-
-This will produce a prettier version of the base R square plot.
-
-```{r}
-# create a bar plot of sex and smoker status
-P2 <- ggplot(data=d, aes(x=X3_Gender, fill=X8_Smoker)) + 
+```{r bar-stacked}
+ggplot(data = d, aes(x = X3_Gender, fill = X8_Smoker)) +
   geom_bar() +
-  theme_bw() + # changes the default theme
-  xlab("Sex") +
-  labs(fill = "Smoker?") +
-  scale_fill_manual(values = c("red", "blue"))
-
-P2
-
+  xlab("Sex") + labs(fill = "Smoker?") +
+  scale_fill_manual(values = c("tomato", "steelblue")) +
+  theme_bw()
 ```
 
-#### Side by side bar plot
+## Side-by-side bar plot
 
-This will often produce a more informative visual representation of the data.
-
-```{r}
-# bar plot using position_dodge() option
-P3 <- ggplot(data=d, aes(x=X3_Gender, fill=X8_Smoker)) + 
-  geom_bar(position=position_dodge()) +
-  theme_bw() + # changes the default theme
-  xlab("Sex") +
-  labs(fill = "Smoker?") +
-  scale_fill_manual(values = c("red", "blue"))
-
-P3
-
-
+```{r bar-dodge}
+ggplot(data = d, aes(x = X3_Gender, fill = X8_Smoker)) +
+  geom_bar(position = position_dodge()) +
+  xlab("Sex") + labs(fill = "Smoker?") +
+  scale_fill_manual(values = c("tomato", "steelblue")) +
+  theme_bw()
 ```
 
-# Performing the Chi-squared test
+# The Chi-squared test
 
-The Chi-squared test is used to check if the observed number of each combination of levels is expected given the null hypothesis that each combination is equally likely. Deviations from randomness (i.e. a significant Chi-squared value) suggest that some combinations of observations are more likely than others. The Chi-squared test can easily be computed in R using the `chisq.test()` function. This function takes a summary table as input, such as that created by the `table()` function.
+The chi-squared test asks: **are the observed counts what we would expect by chance?** The null hypothesis is that the combination of levels is equally likely (or independent, in the two-variable case).
 
-## Chi-squared test with a single variable
+> **Common misconception:** A significant chi-squared test tells you the variables are associated, but it does *not* tell you how strong that association is. A tiny effect can be significant with a large sample. Always report an effect size alongside the p-value.
 
-### Test the null hypothesis that males and females are equally likely in Prep for Research.
+## Single variable: are males and females equally likely?
 
-In this example, you first create the summary table, and view it. You then perform the Chi-squared test.
-
-```{r}
-# first create the appropriate table
+```{r chisq-single}
+# make the table
 sex_table <- table(d$X3_Gender)
-
-# print the table for display
+# print the table
 sex_table
-
-# perform the chi-squared test
+# do the test
 chisq.test(sex_table)
 ```
 
-The summary table shows that females are almost twice as common as males in the class data. The interpretation of the Chi-squared test result is that the p-value of 0.001 is significant if $\alpha = 0.05$, meaning you reject the null hypothesis that males and females are equally likely. Because females are more common in the observed data, we accept the alternative hypothesis that females are more common in Prep for Research.
+The p-value \< 0.05, so we reject the null hypothesis that males and females are equally likely in the class.
 
-## Chi-squared test with two variables
+## Two variables: is smoking equally common in males and females?
 
-### Test the null hypothesis that smoking is equally common among males and females in Prep for Research
-
-The procedure for performing a Chi-squared test on the interaction between two variables is the same as doing so with a single variable.
-
-```{r}
-# first create the summary table
-smoking_by_sex_table <- table(d$X3_Gender, d$X8_Smoker)
-
-# display the table
-smoking_by_sex_table
-
-# perform Chi-squared test
-chisq.test(smoking_by_sex_table)
+```{r chisq-two}
+smoking_sex_table <- table(d$X3_Gender, d$X8_Smoker)
+smoking_sex_table
+chisq.test(smoking_sex_table)
 ```
 
-The table shows that there are almost twice as many females in the class as males, and there are also twice as many female smokers as male smokers. Intuitively, because the proportions are the same between the groups, it looks like smoking is equally common in males and females. Indeed, the Chi-squared test fails to reject the null hypothesis that smoking is equally likely among males and females, and we accept the null hypothesis. Note that in this example, the chisq.test function gives a warning. This is because there are very few observations of smokers, and when there are too few observations in any of the cells of a Chi-squared test, the test statistic can become unreliable. When sample sizes are small you can use Fisher's Exact test as an alternative to the Chi-squared test.
+The p value is approximately 1 which is greater than 0.05, meaning we cannot reject the null hypothesis that there is difference between smoking and genders.
 
-## Fisher's exact test
+The warning about small expected counts signals we should prefer Fisher's exact test here.
 
-Fisher's exact test can be performed using the `fisher.test()` function. It's use is similar to that of the `chisq.test()` function.
+## Fisher's exact test (small samples)
 
-### Test the null hypothesis that smoking is equally common among males and females in Prep for Research using Fisher's exact test
-
-```{r}
-# get the summary table
-smoking_by_sex_table <- table(d$X3_Gender, d$X8_Smoker)
-
-# display the summary table
-smoking_by_sex_table
-
-# perform Fisher's exact test
-fisher.test(smoking_by_sex_table)
-
+```{r fisher}
+fisher.test(smoking_sex_table)
 ```
 
-The interpretation of the Fisher's exact test is the same as for the Chi-squared test.
+Fisher's exact test is appropriate when any expected cell count is below 5.
+
+## Effect size: Cramér's V
+
+A significant chi-squared test says *something* is going on, but not *how much*. **Cramér's V** measures the strength of association on a 0–1 scale.
+
+```{r cramers-v}
+# from the lsr package
+cramers_v <- cramersV(sex_table)
+cat("Cramér's V =", round(cramers_v, 3), "\n")
+```
+
+| Cramér's V | Interpretation         |
+|------------|------------------------|
+| \< 0.1     | Negligible association |
+| 0.1–0.3    | Weak association       |
+| 0.3–0.5    | Moderate association   |
+| \> 0.5     | Strong association     |
+
+## Reporting template
+
+> *"A chi-squared test found a significant difference in the sex ratio of the class (χ²(df*) = *value*, p = *value*). Females were more common than males. The association was *strength* (Cramér's V = *value*)."
+
+------------------------------------------------------------------------
+
+# A classic example: Mendel's peas
+
+Gregor Mendel's 1866 pea experiments are the foundation of genetics. He crossed pure-breeding round × wrinkled peas and observed:
+
+-   **Round:** 5474
+-   **Wrinkled:** 1850
+
+Under a 3:1 ratio (Mendelian expectation), are these results consistent with chance?
+
+```{r mendel}
+mendel_counts <- c(Round = 5474, Wrinkled = 1850)
+# Test against expected 3:1 ratio
+chisq.test(mendel_counts, p = c(3/4, 1/4))
+```
+
+A non-significant result means Mendel's observed counts are consistent with the 3:1 ratio. This is the chi-squared test doing exactly what it was designed for.
+
+------------------------------------------------------------------------
 
 # Exercises
 
-## Question 1. What is the class of the waist measurement variable?
+## Question 1. What is the class of the waist measurement variable (`X9_Waist_cm`)?
 
-Insert R block here
+*Insert R block here*
 
-## Question 2. Can you change the class of the date variable back to factor?
+## Question 2. Convert the date variable (`X2_Date`) back to factor.
 
-Insert R block here
+*Insert R block here*
 
-## Question 3. Create a summary table of time since caffeine
+## Question 3. Create a summary table of time since caffeine (`X10_Time_since_caffei`).
 
-Insert R block here
+*Insert R block here*
 
-## Question 4. Create a cross table of time since caffeine by sex
+## Question 4. Create a cross-table of time since caffeine by sex.
 
-Insert R block here
+*Insert R block here*
 
-## Question 5. Create a bar plot of time since caffeine
+## Question 5. Create a bar plot of time since caffeine.
 
-Insert R block here
+*Insert R block here*
 
-## Question 6. Create a bar plot of time since caffeine by sex
+## Question 6. Create a side-by-side bar plot of time since caffeine by sex.
 
-Insert R block here
+*Insert R block here*
 
-## Question 7. Test the null hypothesis that all times since caffeine are equally likely
+## Question 7. Test the null hypothesis that all times since caffeine are equally likely. Report the chi-squared statistic, degrees of freedom, and p-value.
 
-Insert R block here
+*Insert R block here*
 
-## Question 8. Test the null hypothesis that there is no difference between males and females in time since caffeine
+## Question 8. Test the null hypothesis that there is no difference between males and females in time since caffeine. Use Fisher's exact test if any expected counts are below 5.
 
-Insert R block here
+*Insert R block here*
 
-## Challenge Question 9. Characterise each sample as "low", "healthy", or "high" BMI.
+## Question 9. Report the result of Question 7 in a sentence using this template:
 
-To do so you will first have calculate a new BMI column in the data. You will then have to write a function that categorises each BMI according the following rule (according to the USA CDC):
+> *"A chi-squared test found [significant/no significant] difference in time since caffeine (χ²(df*) = *value*, p = *value*, Cramér's V = *value*)."
 
--   \< 18.5 = low
+*Write your sentence here*
 
--   18.5-24.5 = healthy
+## Challenge Question 10. Categorise each sample as "low" (\< 18.5), "healthy" (18.5–24.5), or "high" (\> 24.5) BMI. Test whether BMI category is independent of sex.
 
--   \>24.5 = high
-
-    Insert R block here
-
-## Challenge Question 10. Test the null hypothesis that males and females are equally likely to have low, healthy, and high BMI.
-
-Insert R block here
+*Insert R block here*
